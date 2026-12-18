@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,6 +32,26 @@ details{margin-top:15px}
 summary{cursor:pointer;color:#d8b878}
 .subheading{margin-top:30px}
 @media(max-width:600px){header{position:static}nav{gap:10px;font-size:14px}.hero{padding:65px 12px}section{scroll-margin-top:15px}}
+:root{color-scheme:dark}
+.atlas-panel{border:1px solid #665638;background:#1b251f;border-radius:5px;overflow:hidden}
+.atlas-panel svg{display:block;width:100%;height:auto}
+.atlas-caption{margin:0;padding:12px 18px;color:#b7b2a1;font-size:14px;border-top:1px solid #494638}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+.searchbar input,.searchbar select{font:16px Georgia,serif;color:#e8e0d0;background:#20231d;border:1px solid #665638;border-radius:4px;padding:12px}
+.searchbar input{flex:1;min-width:180px}
+.searchbar select{min-width:140px}
+.searchbar input:focus,.searchbar select:focus{outline:2px solid #d8b878;outline-offset:2px}
+#entry-count{font-size:14px;color:#b7b2a1;margin-bottom:16px}
+#entries .tile{padding:18px}
+#entries .eyebrow{margin:0 0 6px;font-size:10px}
+#entries h3{font-size:20px}
+#entries .tile[hidden]{display:none}
+.timeline{border-left:1px solid #665638;margin-left:7px;padding-left:24px}
+.timeline article{margin:0 0 20px}
+.timeline h3{margin:0}
+.timeline p{margin:3px 0;color:#c5c2b5}
+.journal-date{color:#c2a875;font-size:14px}
+.tile a{display:inline-block;margin-top:10px}
 </style>
 </head>
 <body>
@@ -45,6 +65,7 @@ summary{cursor:pointer;color:#d8b878}
 <a href="#adventures">Adventures</a>
 <a href="#games">Games</a>
 <a href="#books">Books</a>
+<a href="#journal">Journal</a>
 </nav>
 </header>
 
@@ -81,74 +102,84 @@ summary{cursor:pointer;color:#d8b878}
 <p class="eyebrow">Across the western sea</p>
 <h2>Westorium</h2>
 <p>Discovered in Summer 34, Westorium is a vast western landmass approximately one-quarter the size of Valorium.</p>
-
 <h3 class="subheading">Historical Settlements</h3>
 <div class="grid">
-<article class="tile">
-<h3>Discovery</h3>
-<p>A coastal settlement built around fishing and maritime trade.</p>
-</article>
-<article class="tile">
-<h3>Rob's Crossroads</h3>
-<p>An agricultural settlement at a strategic crossroads.</p>
-</article>
-<article class="tile">
-<h3>Stonegate</h3>
-<p>A fortified mining settlement beside a mountain pass.</p>
-</article>
-<article class="tile">
-<h3>Lumberjack's Square</h3>
-<p>A timber-producing settlement founded in Summer 39.</p>
-</article>
+<article class="tile"><h3>Discovery</h3><p>A coastal settlement built around fishing and maritime trade.</p></article>
+<article class="tile"><h3>Rob's Crossroads</h3><p>An agricultural settlement at a strategic crossroads.</p></article>
+<article class="tile"><h3>Stonegate</h3><p>A fortified mining settlement beside a mountain pass.</p></article>
+<article class="tile"><h3>Lumberjack's Square</h3><p>A timber-producing settlement founded in Summer 39.</p></article>
 </div>
-
 <h3 class="subheading">Historical Figures</h3>
 <div class="grid">
-<article class="tile">
-<h3>Al Rivers</h3>
-<p>Leader of Discovery.</p>
-</article>
-<article class="tile">
-<h3>Rob Lockwood</h3>
-<p>Ruler of Rob's Crossroads.</p>
-</article>
-<article class="tile">
-<h3>William Sterling</h3>
-<p>Governor of Stonegate.</p>
-</article>
+<article class="tile"><h3>Al Rivers</h3><p>Leader of Discovery.</p></article>
+<article class="tile"><h3>Rob Lockwood</h3><p>Ruler of Rob's Crossroads.</p></article>
+<article class="tile"><h3>William Sterling</h3><p>Governor of Stonegate.</p></article>
 </div>
-
 <h3 class="subheading">Historical Timeline</h3>
 <div class="grid">
-<article class="tile">
-<h3>Summer 34</h3>
-<p>Westorium is discovered. Discovery is founded. Conflict erupts between the early settlements.</p>
-</article>
-<article class="tile">
-<h3>Summer 39</h3>
-<p>Lumberjack's Square is founded.</p>
-</article>
+<article class="tile"><h3>Summer 34</h3><p>Westorium is discovered. Discovery is founded. Conflict erupts between the early settlements.</p></article>
+<article class="tile"><h3>Summer 39</h3><p>Lumberjack's Square is founded.</p></article>
 </div>
 </section>
 
 <section id="atlas">
 <p class="eyebrow">Cartography</p>
-<h2>The World Atlas</h2>
-<h3>Valorium</h3>
-<div class="grid" id="maps"></div>
-<h3 class="subheading">Westorium</h3>
-<div class="grid">
-<article class="tile"><h3>Continental Map</h3><p>Coming soon.</p></article>
-<article class="tile"><h3>Regional Map</h3><p>Coming soon.</p></article>
-<article class="tile"><h3>Settlement Maps</h3><p>Coming soon.</p></article>
+<h2>The Known World</h2>
+<p>Valorium and Westorium are the two known landmasses. The western island was discovered in Summer 34.</p>
+<div class="atlas-panel">
+<svg viewBox="0 0 840 550" role="img" aria-labelledby="map-title map-description">
+<title id="map-title">Outline of the known world of Valoria</title>
+<desc id="map-description">Simplified shorelines of Westorium to the west and Valorium to the east. Distance is not to scale.</desc>
+<defs>
+<pattern id="waves" width="42" height="42" patternUnits="userSpaceOnUse">
+<path d="M10 22q5 -4 10 0t10 0" fill="none" stroke="#54685a" opacity=".19" stroke-width="1"/>
+</pattern>
+</defs>
+<rect width="840" height="550" fill="#1b251f"/>
+<rect width="840" height="550" fill="url(#waves)"/>
+<g stroke="#b79a64" stroke-width="2" fill="#4a5038" stroke-linejoin="round" stroke-linecap="round">
+<path transform="translate(45 107) scale(.52) translate(-75 -307)" d="M110 310 Q120 305 138 322 L152 347 164 354 174 376 181 388 182 423 191 434 205 423 216 422 210 440 212 452 223 461 222 477 214 489 213 513 224 530 234 530 275 504 319 478 342 459 357 457 364 464 373 458 379 469 374 484 363 503 351 504 336 514 340 527 358 543 359 572 349 579 330 580 319 590 319 600 333 604 344 597 354 604 366 597 373 606 376 599 384 615 379 631 367 643 367 654 380 674 380 691 376 707 388 729 384 741 373 735 366 739 353 725 346 727 337 711 331 714 330 695 326 677 328 655 331 642 324 641 310 652 296 659 288 671 277 681 269 698 258 707 240 710 217 705 194 710 185 716 199 730 193 736 180 730 170 738 154 732 144 720 136 700 125 674 116 654 109 639 101 631 99 639 91 624 84 616 82 592 77 570 75 551 86 545 94 530 104 512 103 493 94 478 103 466 108 450 103 436 108 422 119 405 126 393 118 374 118 352 129 334 124 327 113 327 108 320Z"/>
+<path transform="translate(417 42) scale(.96) translate(-450 -260)" d="M539 265 Q548 259 561 267 L581 282 Q591 290 607 284 L622 272 642 261 688 262 721 260 737 271 751 293 754 305 748 324 746 336 756 346 765 358 768 374 763 397 761 419 767 439 762 451 751 465 749 482 756 508 768 538 767 557 761 579 759 598 750 614 742 619 732 618 723 605 711 616 701 630 701 644 714 655 731 654 747 660 763 648 779 631 795 623 805 628 811 640 808 655 798 670 781 682 760 690 729 696 710 696 682 688 655 683 631 670 619 680 601 687 575 688 537 687 526 693 510 687 485 675 471 661 460 642 453 622 470 604 483 587 497 578 521 572 539 568 556 557 565 544 561 533 549 523 535 508 521 499 511 499 501 511 495 528 482 535 472 528 468 513 467 497 474 476 480 457 481 439 491 427 499 406 503 391 512 381 518 381 528 393 541 401 552 395 563 380 572 362 577 344 571 326 555 308 541 291 533 278 534 269Z"/>
+</g>
+<g fill="#e2c58c" font-family="Georgia, serif" font-size="20" letter-spacing="2" text-anchor="middle">
+<text x="130" y="355">WESTORIUM</text>
+<text x="590" y="267">VALORIUM</text>
+</g>
+<g transform="translate(785 65)" stroke="#b79a64" fill="none">
+<path d="M0 -20V22M-14 0H14"/>
+<path d="M0 -20L-5 -5 0 -8 5 -5Z" fill="#b79a64"/>
+<text x="0" y="-28" fill="#e2c58c" stroke="none" text-anchor="middle" font-family="Georgia" font-size="12">N</text>
+</g>
+</svg>
+<p class="atlas-caption">Coastline outlines adapted from the creator's original hand-drawn maps. Relative distances are illustrative.</p>
 </div>
-<p>Original maps will be published after review.</p>
 </section>
 
 <section id="lore">
 <p class="eyebrow">History and culture</p>
 <h2>The Encyclopedia</h2>
-<p>Explore the history, geography and societies of Valoria. Public entries are forthcoming.</p>
+<p>Search the public records of Valoria. New entries will be added as the world develops.</p>
+<div class="searchbar">
+<input id="search-entries" type="search" placeholder="Search the encyclopedia..." aria-label="Search the encyclopedia">
+<select id="category" aria-label="Filter entries">
+<option value="">All categories</option>
+<option>Kingdoms</option>
+<option>Settlements</option>
+<option>People</option>
+<option>Religion</option>
+<option>History</option>
+</select>
+</div>
+<p id="entry-count" aria-live="polite">35 entries</p>
+<div class="grid" id="entries"></div>
+<p id="no-results" hidden>No entries match this search.</p>
+<h3 class="subheading">Selected dates</h3>
+<div class="timeline">
+<article><h3>Summer 34</h3><p>Westorium is discovered and Discovery is founded.</p></article>
+<article><h3>Summer 39</h3><p>Lumberjack's Square is founded.</p></article>
+<article><h3>Summer 127</h3><p>The present day of the main setting.</p></article>
+</div>
+<p class="atlas-caption">The era chronology is a working reference and may be revised as the world develops.</p>
 </section>
 
 <section id="adventures">
@@ -175,28 +206,95 @@ summary{cursor:pointer;color:#d8b878}
 <h2>Books and Entertainment</h2>
 <article class="tile">
 <p class="eyebrow">Coming soon · In development</p>
-<h3>The Westorium Story</h3>
+<h3>Novelette No. 1 — The Westorium Story</h3>
 <p>A story of early settlements, rival ambitions and the unexplored western frontier.</p>
-<p>Official title and release date to be announced.</p>
+<p>The first draft is being written. Official title and release date to be announced.</p>
+</article>
+</section>
+
+<section id="journal">
+<p class="eyebrow">From the creator</p>
+<h2>Development Journal</h2>
+<article class="tile">
+<p class="journal-date">December 2026</p>
+<h3>Building the world</h3>
+<p>Work continues on the hand-drawn maps, the world encyclopedia, and the first novelette. The maps guide the stories, settlements and history of Valoria.</p>
 </article>
 </section>
 </main>
 
-<footer>VALORIA · Website V2 · A world in development</footer>
+<footer>VALORIA · Website V3 · A world in development</footer>
 
 <script>
-const names=['Political','Geographical','Raw Goods','Trade','Population','Climate','Military','Administrative'];
-const maps=document.getElementById('maps');
-names.forEach(n=>{
-const a=document.createElement('article');
-a.className='tile';
-const h=document.createElement('h3');
-h.textContent=n+' Map';
-const p=document.createElement('p');
-p.textContent='Preview forthcoming';
-a.append(h,p);
-maps.append(a);
+const records=[
+["Redmont","Kingdoms","A powerful kingdom of fortified cities and military tradition, with its capital at Highwatch."],
+["Fieldflower","Kingdoms","A wealthy agricultural and maritime kingdom along the eastern coast. Its colors are light blue and gold."],
+["Westbrook","Kingdoms","A western kingdom centered on trade, fishing and commerce around the Rock Gulf."],
+["Eastenburg","Kingdoms","A kingdom known for its merchants, brickmaking and architecture."],
+["Frostwood","Kingdoms","A northern kingdom of forests and mountains. Its words are: All trees fall, All Mountains Crumble, but Frostwood stands tall."],
+["Valorn","Kingdoms","The ancient independent kingdom, distinct from the Five Great Houses."],
+["Highwatch","Settlements","The capital of Redmont."],
+["Corntown","Settlements","A town within the lands of Redmont."],
+["Fort Gardener","Settlements","A fort in Redmont."],
+["Rosecourt","Settlements","The capital of Fieldflower."],
+["Marrenport","Settlements","A wealthy port city of around 40,000 people, built around a major river and a network of canals."],
+["Westwater","Settlements","Westbrook's capital, situated along the Rock Gulf."],
+["Alderburg","Settlements","The capital of Eastenburg."],
+["Greenefield","Settlements","An agricultural settlement in Eastenburg."],
+["Silverpine","Settlements","The capital of Frostwood."],
+["The Fifth City","Settlements","A major religious center of the Eternal Cycle."],
+["Discovery","Settlements","A coastal settlement of western explorers in Westorium, founded in Summer 34."],
+["Rob's Crossroads","Settlements","An inland agricultural settlement in Westorium."],
+["Stonegate","Settlements","A Westorium settlement known for an iron mine and a mountain pass."],
+["Lumberjack's Square","Settlements","A timber-producing settlement in Westorium, founded in Summer 39."],
+["Al Rivers","People","Leader of Discovery."],
+["Rob Lockwood","People","Ruler of Rob's Crossroads."],
+["William Sterling","People","Governor of Stonegate."],
+["The Eternal Cycle","Religion","A tradition centered on five publicly recognized deities and the stages of life."],
+["Birth","Religion","The deity associated with beginnings; white is the corresponding color."],
+["Growth","Religion","The deity associated with life and development; green is the corresponding color."],
+["Love","Religion","The deity associated with love; light red is the corresponding color."],
+["Struggle","Religion","The deity associated with hardship; dark red is the corresponding color."],
+["Death","Religion","The deity associated with endings; black is the corresponding color."],
+["Migratory Era","History","Summers 0–6. The earliest period of the working historical chronology."],
+["Ancient Era","History","Summers 7–25. The age of the earliest established kingdoms."],
+["Early Kingdom Era","History","Summers 26–75. The discovery of Westorium in Summer 34 falls in this period."],
+["High Kingdom Era","History","Summers 76–110. A period of established kingdoms."],
+["Unification Era","History","Summers 111–120. A period of political change."],
+["Imperial Era","History","Summer 121 onward. The current setting is Summer 127."]
+];
+
+const input=document.getElementById('search-entries');
+const category=document.getElementById('category');
+const results=document.getElementById('entries');
+
+function filterEntries(){
+const q=input.value.trim().toLowerCase();
+const matches=records.filter(r=>
+(!category.value||r[1]===category.value)&&
+r.join(' ').toLowerCase().includes(q)
+);
+results.replaceChildren();
+matches.forEach(r=>{
+const article=document.createElement('article');
+article.className='tile';
+const type=document.createElement('p');
+type.className='eyebrow';
+type.textContent=r[1];
+const name=document.createElement('h3');
+name.textContent=r[0];
+const description=document.createElement('p');
+description.textContent=r[2];
+article.append(type,name,description);
+results.append(article);
 });
+document.getElementById('entry-count').textContent=
+matches.length+(matches.length===1?' entry':' entries');
+document.getElementById('no-results').hidden=matches.length!==0;
+}
+input.addEventListener('input',filterEntries);
+category.addEventListener('change',filterEntries);
+filterEntries();
 </script>
 </body>
 </html>
