@@ -52,16 +52,18 @@ summary{cursor:pointer;color:#d8b878}
 .timeline p{margin:3px 0;color:#c5c2b5}
 .journal-date{color:#c2a875;font-size:14px}
 .tile a{display:inline-block;margin-top:10px}
+.house-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.house{display:grid;grid-template-columns:60px 1fr;gap:18px;padding:22px;background:#20231d;border:1px solid #494638;border-radius:5px}.house-symbol{display:grid;place-items:center;align-self:start;height:76px;font-size:38px;color:#ddc28d;border:1px solid #8b7951;background:linear-gradient(150deg,#353a2e,#1a1c18);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}.fieldflower .house-symbol{background:#85b9d7;color:#634617}.house p{margin:0 0 12px;color:#c5c2b5}.house dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 12px}.house dt{color:#c2a875}.house dd{margin:0}.house a{font-size:14px}.house blockquote{border-left:2px solid #786642;padding-left:10px;margin:12px 0;font-style:italic;color:#dfd1b4;font-size:15px}.muted{color:#b7b2a1;font-size:14px}.history-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;margin-top:24px}.eras article{display:flex;align-items:flex-start;gap:16px;border-bottom:1px solid #494638;padding:13px 0}.eras time{flex:0 0 70px;color:#d8b878;font-variant-numeric:tabular-nums}.eras h4{margin:0;color:#e1c48b;font-size:17px}.eras p{margin:2px 0;color:#c5c2b5;font-size:15px}.eras .current{background:#252b20}.book-feature{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;border:1px solid #494638;background:#20231d;padding:26px;border-radius:5px}.book-cover{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:22px 12px;background:radial-gradient(ellipse at center,#485043,#202d29);border:3px double #a98f5a;box-shadow:5px 7px 0 #141813;color:#e2c58c}.book-cover span{font-size:12px;letter-spacing:.1em}.book-cover strong{font-size:22px;letter-spacing:.08em}.book-ornament{font-size:38px}.secondary{background:transparent}.game-version{font-size:14px;color:#d8b878!important;margin-top:8px!important}.journal-update{margin-top:14px}#entries{max-height:780px;overflow:auto;padding-right:4px;align-content:start}@media(max-width:700px){.house-grid,.history-grid{grid-template-columns:1fr}.book-feature{grid-template-columns:1fr}.book-cover{width:160px;justify-self:center}.house{padding:16px;grid-template-columns:48px 1fr;gap:12px}.house-symbol{height:60px;font-size:28px}main{padding:0 16px}.hero .cta{padding:10px 14px}.history-grid{gap:24px}#entries{max-height:660px}}
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="#home">VALORIA</a>
 <nav>
-<a href="#world">Valorium</a>
+<a href="#world">Great Houses</a>
 <a href="#westorium">Westorium</a>
 <a href="#atlas">Atlas</a>
 <a href="#lore">Encyclopedia</a>
+<a href="#history">History</a>
 <a href="#adventures">Adventures</a>
 <a href="#games">Games</a>
 <a href="#books">Books</a>
@@ -78,26 +80,18 @@ summary{cursor:pointer;color:#d8b878}
 <div>
 <p class="eyebrow">An original fantasy universe</p>
 <h1>VALORIA</h1>
-<p>Two known continents. Five Great Houses. One world.</p>
-<a class="cta" href="#world">Explore the world</a>
+<p>Five Great Houses. Two known lands. One world.</p>
+<a class="cta" href="#world">Explore the world</a> <a class="cta secondary" href="#books">Discover the stories</a>
 </div>
 </div>
 
 <main>
-<section id="world">
-<p class="eyebrow">Valorium</p>
-<h2>The Six Kingdoms</h2>
-<p>Discover a world of ancient history, powerful noble houses and competing kingdoms.</p>
-<div class="grid">
-<article class="tile"><h3>Redmont</h3><p>Military strength and fortified cities.</p></article>
-<article class="tile"><h3>Fieldflower</h3><p>Fertile lands and agricultural wealth.</p></article>
-<article class="tile"><h3>Westbrook</h3><p>Western shores and maritime commerce.</p></article>
-<article class="tile"><h3>Eastenburg</h3><p>Merchants, craftsmanship and trade.</p></article>
-<article class="tile"><h3>Frostwood</h3><p>Northern forests and resilient people.</p></article>
-<article class="tile"><h3>Valorn</h3><p>The ancient kingdom and its historical legacy.</p></article>
-</div>
-</section>
-
+<section id="world"><h2>The Great Houses of Valorium</h2><p>Five ruling houses govern their own nations. Alongside them stands Valorn, the original kingdom.</p><div class="house-grid"><article class="house "><div class="house-symbol" aria-hidden="true">R</div><div><h3>House Redmont</h3><p>Valorium’s dominant power, known for its fortified cities and military strength.</p><dl><dt>Capital</dt><dd>Highwatch</dd><dt>Rival</dt><dd>Fieldflower</dd></dl><a href="#lore" data-search="Redmont">Read encyclopedia entry →</a></div></article>
+<article class="house fieldflower"><div class="house-symbol" aria-hidden="true">F</div><div><h3>House Fieldflower</h3><p>Wealthy coastal cities and fertile agricultural land support this eastern kingdom.</p><dl><dt>Capital</dt><dd>Rosecourt</dd><dt>Colors</dt><dd>Light blue and gold</dd><dt>Rival</dt><dd>Redmont</dd></dl><blockquote>The Flower brings bees, The Flower feeds bees, The Flower spreads, The Flower grows.</blockquote><a href="#lore" data-search="Fieldflower">Read encyclopedia entry →</a></div></article>
+<article class="house "><div class="house-symbol" aria-hidden="true">W</div><div><h3>House Westbrook</h3><p>Western shores and maritime commerce around the Rock Gulf.</p><dl><dt>Capital</dt><dd>Westwater</dd><dt>Rival</dt><dd>Eastenburg</dd></dl><a href="#lore" data-search="Westbrook">Read encyclopedia entry →</a></div></article>
+<article class="house "><div class="house-symbol" aria-hidden="true">E</div><div><h3>House Eastenburg</h3><p>Merchants, craftsmanship and brickmaking shape the economy.</p><dl><dt>Capital</dt><dd>Alderburg</dd><dt>Rival</dt><dd>Westbrook</dd></dl><a href="#lore" data-search="Eastenburg">Read encyclopedia entry →</a></div></article>
+<article class="house "><div class="house-symbol" aria-hidden="true">F</div><div><h3>House Frostwood</h3><p>The northern kingdom of forests and mountains.</p><dl><dt>Capital</dt><dd>Silverpine</dd><dt>Rival</dt><dd>Valorn</dd></dl><blockquote>All trees fall, All Mountains Crumble, but Frostwood stands tall.</blockquote><a href="#lore" data-search="Frostwood">Read encyclopedia entry →</a></div></article>
+<article class="house "><div class="house-symbol" aria-hidden="true">V</div><div><h3>Valorn</h3><p>The original kingdom, independent of the Five Great Houses.</p><dl><dt>Rival</dt><dd>Frostwood</dd></dl><a href="#lore" data-search="Valorn">Read encyclopedia entry →</a></div></article></div><p class="muted">Rivalries vary in intensity. Trade and cooperation remain possible between rival kingdoms.</p></section>
 <section id="westorium">
 <p class="eyebrow">Across the western sea</p>
 <h2>Westorium</h2>
@@ -170,18 +164,11 @@ summary{cursor:pointer;color:#d8b878}
 <option>History</option>
 </select>
 </div>
-<p id="entry-count" aria-live="polite">35 entries</p>
+<p id="entry-count" aria-live="polite">39 entries</p>
 <div class="grid" id="entries"></div>
 <p id="no-results" hidden>No entries match this search.</p>
-<h3 class="subheading">Selected dates</h3>
-<div class="timeline">
-<article><h3>Summer 34</h3><p>Westorium is discovered and Discovery is founded.</p></article>
-<article><h3>Summer 39</h3><p>Lumberjack's Square is founded.</p></article>
-<article><h3>Summer 127</h3><p>The present day of the main setting.</p></article>
-</div>
-<p class="atlas-caption">The era chronology is a working reference and may be revised as the world develops.</p>
 </section>
-
+<section id="history"><h2>History of Valoria</h2><p>Valorian chronology is measured in Summers. Browse the working historical framework and the dates currently available to the public.</p><div class="history-grid"><div><h3>Historical eras</h3><div class="eras"><article><time>0–6</time><div><h4>Migratory Era</h4><p>The earliest period of the historical framework.</p></div></article><article><time>7–25</time><div><h4>Ancient Era</h4><p>The earliest established kingdoms.</p></div></article><article><time>26–75</time><div><h4>Early Kingdom Era</h4><p>Kingdoms develop; expeditions reach Westorium.</p></div></article><article><time>76–110</time><div><h4>High Kingdom Era</h4><p>A period of established kingdoms.</p></div></article><article><time>111–120</time><div><h4>Unification Era</h4><p>A period of political change.</p></div></article><article class="current"><time>121–</time><div><h4>Imperial Era</h4><p>Contains the present-day setting.</p></div></article></div></div><div><h3>Recorded events</h3><div class="timeline"><article><h3>Summer 34</h3><p>Westorium is discovered. Discovery is founded and conflict emerges between the early settlements.</p></article><article><h3>Summer 39</h3><p>Lumberjack's Square is founded.</p></article><article><h3>Summer 127</h3><p>The present day of the main setting.</p></article></div><p class="muted">The origin of Summer 0 and additional history are not yet published. Era names and boundaries remain a working reference.</p></div></div></section>
 <section id="adventures">
 <p class="eyebrow">Adventure I · In development</p>
 <h2>Ashford Keep</h2>
@@ -197,22 +184,12 @@ summary{cursor:pointer;color:#d8b878}
 <h2>Games</h2>
 <article class="tile">
 <h3>Valoria: Ashford Keep</h3>
-<p>Play the first Ashford Keep adventure. Explore Redmont, defend three villages and earn rewards.</p>
+<p>Explore the countryside of Redmont, defend Oakmere, Millbrook and Stonefield, earn a reputation, ride on horseback and choose your fate.</p><p class="game-version">Playable prototype · Version 0.4</p>
 <a class="cta" href="ashford.html">Play Ashford Keep</a>
 </article>
 </section>
 
-<section id="books">
-<p class="eyebrow">Stories from the world</p>
-<h2>Books and Entertainment</h2>
-<article class="tile">
-<p class="eyebrow">Coming soon · In development</p>
-<h3>Novelette No. 1 — The Westorium Story</h3>
-<p>A story of early settlements, rival ambitions and the unexplored western frontier.</p>
-<p>The first draft is being written. Official title and release date to be announced.</p>
-</article>
-</section>
-
+<section id="books"><h2>Books &amp; Stories</h2><div class="book-feature"><div class="book-cover" aria-label="Decorative placeholder for the untitled Westorium story"><span>VALORIA</span><div class="book-ornament">✦</div><strong>WESTORIUM</strong><span>A story from the western frontier</span></div><div><p class="eyebrow">Novelette No. 1 · Draft in progress</p><h3>The Westorium Story</h3><p>Across the western sea, settlers attempt to build a new life on a land they scarcely understand. Discovery and the inland settlements face uncertain loyalties, rival ambitions and the demands of survival.</p><p>The official title and release date have not been announced.</p><a class="cta" href="#westorium">Explore the setting</a></div></div></section>
 <section id="journal">
 <p class="eyebrow">From the creator</p>
 <h2>Development Journal</h2>
@@ -221,10 +198,10 @@ summary{cursor:pointer;color:#d8b878}
 <h3>Building the world</h3>
 <p>Work continues on the hand-drawn maps, the world encyclopedia, and the first novelette. The maps guide the stories, settlements and history of Valoria.</p>
 </article>
-</section>
+<article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V4</h3><p>Expanded Great House profiles, a dedicated historical chronology and a refreshed book section. Ashford Keep 0.4 is also available to play.</p></article></section>
 </main>
 
-<footer>VALORIA · Website V3 · A world in development</footer>
+<footer>VALORIA · Website V4 · A world in development</footer>
 
 <script>
 const records=[
@@ -234,6 +211,10 @@ const records=[
 ["Eastenburg","Kingdoms","A kingdom known for its merchants, brickmaking and architecture."],
 ["Frostwood","Kingdoms","A northern kingdom of forests and mountains. Its words are: All trees fall, All Mountains Crumble, but Frostwood stands tall."],
 ["Valorn","Kingdoms","The ancient independent kingdom, distinct from the Five Great Houses."],
+["Ashford Keep","Settlements","A keep in Redmont under Baron Ashford, responsible for protecting three nearby villages."],
+["Oakmere","Settlements","The northern village in the Ashford Keep adventure."],
+["Millbrook","Settlements","The southwestern village in the Ashford Keep adventure."],
+["Stonefield","Settlements","The southeastern village in the Ashford Keep adventure."],
 ["Highwatch","Settlements","The capital of Redmont."],
 ["Corntown","Settlements","A town within the lands of Redmont."],
 ["Fort Gardener","Settlements","A fort in Redmont."],
@@ -295,6 +276,7 @@ document.getElementById('no-results').hidden=matches.length!==0;
 }
 input.addEventListener('input',filterEntries);
 category.addEventListener('change',filterEntries);
+document.querySelectorAll('[data-search]').forEach(link=>link.addEventListener('click',()=>{category.value='';input.value=link.dataset.search;filterEntries()}));
 filterEntries();
 </script>
 </body>
