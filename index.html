@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,6 +103,9 @@ h3{line-height:1.3}.tile,.house,.book-feature{background:linear-gradient(150deg,
 #more-entries[hidden]{display:none}
 @media(max-width:700px){header{position:static;padding:12px 16px}nav{font-size:13px;gap:8px 12px}main{padding:0 16px}section{padding:44px 0}.hero{padding:75px 16px 65px}.house{grid-template-columns:94px minmax(0,1fr)}.quick-grid,.rivalries,.game-highlights{grid-template-columns:1fr}.quick-grid a{padding:16px}.game-highlights{gap:8px}.game-highlights div{padding:10px}.timeline-control{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.release-poll{margin-top:22px;padding:24px;border:1px solid #756242;background:linear-gradient(145deg,#292e23,#1b211c);border-radius:6px}.release-poll h3{margin:0 0 8px;font-size:1.45rem;color:#e2c58e}.release-poll p{margin:8px 0}.poll-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.poll-choice{display:block;border:1px solid #716145;border-radius:5px;padding:15px;cursor:pointer;background:#1b201a;color:#e8e0d0}.poll-choice:has(input:checked){border-color:#e0c080;background:#30392a}.poll-choice input{accent-color:#ccad70;vertical-align:middle;margin-right:7px}.poll-choice strong{font-size:17px}.poll-choice small{display:block;margin-top:7px;color:#c8c4b7;font:14px/1.6 Georgia,serif}.poll-submit{border:1px solid #d8b878;background:#d8b878;color:#20241c;font:bold 16px Georgia,serif;padding:11px 20px;border-radius:4px;cursor:pointer}.poll-submit:disabled{opacity:.5;cursor:default}.poll-feedback{min-height:1.6em;color:#c7c4b5;font-size:14px}.poll-result{margin-top:14px}.poll-result-label{display:flex;justify-content:space-between;gap:12px;font-size:15px}.poll-track{height:9px;background:#141813;border-radius:4px;overflow:hidden;margin:6px 0 14px}.poll-track span{display:block;width:0;height:100%;background:#c6a86e;border-radius:4px;transition:width .25s}.poll-track .wait{background:#88a285}#poll-results[hidden]{display:none}@media(max-width:600px){.poll-options{grid-template-columns:1fr}.release-poll{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -249,6 +253,17 @@ h3{line-height:1.3}.tile,.house,.book-feature{background:linear-gradient(150deg,
 <p>Summer 34. Join an expedition of fifty crew members crossing the western sea to discover Westorium. Explore an uncharted coastline, encounter wildlife, gather resources and help establish the settlement of Discovery.</p>
 <div class="game-highlights"><div><strong>Discover</strong>Explore a new land and survey its forests and coastline.</div><div><strong>Survive</strong>Hunt, manage supplies and defend yourself against wildlife.</div><div><strong>Build</strong>Assign crew jobs and establish a settlement on the western frontier.</div></div>
 </article>
+
+<article class="release-poll" id="release-poll">
+<p class="eyebrow">Community poll</p><h3>When should new Valoria games be released?</h3>
+<p>Help decide the future of Valoria's games. Would you rather play early versions and watch them grow, or wait for the full experience?</p>
+<form id="release-vote"><div class="poll-options" role="group" aria-label="Choose when Valoria games should be published">
+<label class="poll-choice"><input type="radio" name="release" value="early" required><strong>Release them early</strong><small>Let us play prototypes, give feedback and follow development.</small></label>
+<label class="poll-choice"><input type="radio" name="release" value="finished" required><strong>Wait until they're fully developed</strong><small>I'd rather play when the games are polished and complete.</small></label>
+</div><button class="poll-submit" type="submit" id="poll-submit" disabled>Cast my vote</button><p class="poll-feedback" id="poll-feedback" role="status" aria-live="polite">Loading community results…</p></form>
+<div id="poll-results" hidden><div class="poll-result"><div class="poll-result-label"><span>Release early</span><strong id="poll-early">0%</strong></div><div class="poll-track"><span id="poll-early-bar"></span></div><div class="poll-result-label"><span>Wait until fully developed</span><strong id="poll-finished">0%</strong></div><div class="poll-track"><span id="poll-finished-bar" class="wait"></span></div><p id="poll-total" class="poll-feedback"></p></div></div>
+</article>
+
 </section>
 
 <section id="books"><h2>Books &amp; Stories</h2><div class="book-feature"><div class="book-cover" aria-label="Decorative placeholder for the untitled Westorium story"><span>VALORIA</span><div class="book-ornament">✦</div><strong>WESTORIUM</strong><span>A story from the western frontier</span></div><div><p class="eyebrow">Novelette No. 1 · Draft in progress</p><h3>The Westorium Story</h3><p>Across the western sea, settlers attempt to build a new life on a land they scarcely understand. Discovery and the inland settlements face uncertain loyalties, rival ambitions and the demands of survival.</p><p>The official title and release date have not been announced.</p><details><summary>About the story</summary><p>Set in the early years of Westorium, the story follows the growing settlements and the uncertain future of the western frontier. The manuscript is being written by the creator; plot developments remain unpublished.</p></details><a class="cta" href="#westorium">Explore the setting</a></div></div></section>
@@ -372,6 +387,23 @@ summerRange.addEventListener('input',showSummer);
 document.querySelectorAll('[data-summer]').forEach(b=>b.addEventListener('click',()=>{summerRange.value=b.dataset.summer;showSummer()}));
 showSummer();
 </script>
+
+<script>
+(() => {
+ const form=document.getElementById('release-vote'), button=document.getElementById('poll-submit'), msg=document.getElementById('poll-feedback');
+ const key='valoria-release-poll-v1';let voter;
+ try{voter=localStorage.getItem(key);if(!voter){voter=crypto.randomUUID();localStorage.setItem(key,voter);}}catch(e){msg.textContent='Voting requires browser storage. Please enable it and reload.';return;}
+ const endpoint='/api/release-poll';
+ const show=data=>{const total=data.early+data.finished,early=total?Math.round(100*data.early/total):0,finished=total?100-early:0;
+ for(const [name,pct,count] of [['early',early,data.early],['finished',finished,data.finished]]){document.getElementById('poll-'+name).textContent=pct+'% ('+count+')';document.getElementById('poll-'+name+'-bar').style.width=pct+'%';}
+ document.getElementById('poll-total').textContent=total+(total===1?' vote':' votes');document.getElementById('poll-results').hidden=false;
+ if(data.choice){const radio=form.elements.release;radio.value=data.choice;button.textContent='Update my vote';}else button.textContent='Cast my vote';};
+ async function request(method,choice){let url=endpoint,opts={method,cache:'no-store',headers:{'X-Voter-ID':voter}};if(choice){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify({choice});}const response=await fetch(url,opts);if(!response.ok)throw Error('Poll unavailable');const data=await response.json();if(!Number.isInteger(data.early)||!Number.isInteger(data.finished))throw Error('Invalid response');return data;}
+ request('GET').then(data=>{show(data);button.disabled=false;msg.textContent=data.choice?'You voted. You can change your vote.':'One vote per browser. No account needed.';}).catch(()=>{msg.textContent='Voting hasn’t opened yet. Please check back soon.';});
+ form.addEventListener('submit',async e=>{e.preventDefault();const choice=form.elements.release.value;if(!choice)return;button.disabled=true;msg.textContent='Saving your vote…';try{show(await request('POST',choice));msg.textContent='Thank you for voting! You can update your choice anytime.';}catch(e){msg.textContent='Your vote could not be saved. Please try again.';}finally{button.disabled=false;}});
+})();
+</script>
+
 </body>
 </html>
 
