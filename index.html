@@ -216,6 +216,29 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 #journal .tile:last-child{margin-top:14px}
 @media(max-width:660px){.journey-layout,.reader-layout,.historical-grid{grid-template-columns:1fr;gap:14px}.faith-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-panel{padding:14px}.stat-table{font-size:13px}.stat-table th,.stat-table td{padding:9px 5px}.reading-room{scroll-margin-top:20px}}
 </style>
+<style>
+/* Redmont family archive */
+#redmont-family[hidden],#lineage-template[hidden],#lineage-template-note[hidden]{display:none!important}
+.family-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:15px 0;color:#e4d7bd;font:13px Arial,sans-serif}
+.family-legend span{display:inline-flex;align-items:center;gap:6px}
+.family-legend i{width:12px;height:12px;border-radius:2px;border:1px solid #e0cfaa;display:inline-block}
+.family-scroll{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #66583c;border-radius:8px;background:radial-gradient(ellipse at 50% 15%,#303b2e,#19241d);padding:12px;scrollbar-color:#a58c5d #253129}
+.family-chart{position:relative;width:720px;height:780px;min-width:720px;margin:0 auto}
+.family-year{position:absolute;left:0;width:75px;color:#dbc18e;font:12px Arial,sans-serif;letter-spacing:.03em;transform:translateY(-50%);text-align:left;line-height:1.4}
+.family-year strong{font:700 18px Georgia,serif;display:block;color:#ead3a1}
+.family-row-rule{position:absolute;left:78px;right:0;border-top:1px dotted #485044;pointer-events:none}
+.family-node{position:absolute;transform:translate(-50%,-50%);width:114px;min-height:48px;border:1px solid var(--house);border-left:5px solid var(--house);border-radius:5px;background:#202b23;color:#f3e4c7;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 4px;box-shadow:0 2px 8px #10171266;font:700 15px Georgia,serif;z-index:2}
+.family-node small{font:11px Arial,sans-serif;color:#d1c9b8;line-height:1.2;margin-top:3px}
+.family-node[aria-pressed=true]{outline:2px solid #ecd3a0;outline-offset:2px;background:#414534}
+.family-line{position:absolute;transform-origin:left center;height:0;border-top:2px solid #b9a47b;pointer-events:none;z-index:1}
+.family-line.dotted{border-top-style:dashed;border-color:#8a8069}
+.family-reign{position:absolute;left:0;right:0;color:#ead3a1;border-top:1px solid #bd9b61;padding-top:5px;font:12px Arial,sans-serif;pointer-events:none}
+.family-reign span{background:#213027;padding:0 6px 0 0}
+.family-person{margin:14px 0 0;border-left:4px solid var(--house,#c4a36b);padding:12px 16px;background:#18251e;border-radius:4px}
+.family-person p{margin:.2em 0}.family-person h3{margin:0}
+.family-hint{margin:0 0 9px;font-size:14px;color:#c8c0ab}
+@media(min-width:810px){.family-hint{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -357,14 +380,25 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <label for="lineage-select">Ruling house or kingdom</label>
 <select id="lineage-select" class="guide-select"><option>Redmont</option><option>Fieldflower</option><option>Westbrook</option><option>Eastenburg</option><option>Frostwood</option><option>Valorn</option></select>
 <div class="lineage-header"><img id="lineage-banner" alt="" hidden><div><h3 id="lineage-name"></h3><p id="lineage-role"></p></div></div>
-<div class="lineage-tree" aria-label="Family record structure">
+<div id="lineage-template" class="lineage-tree" aria-label="Family record structure">
 <div class="lineage-node unknown"><small>Founding generation</small><strong>Not recorded</strong></div>
 <div class="lineage-connector"></div>
 <div class="lineage-node"><small>Ruling line</small><strong id="lineage-house"></strong></div>
 <div class="lineage-connector"></div>
 <div class="lineage-node unknown"><small>Current ruler &amp; descendants</small><strong>Names not published</strong></div>
 </div>
-<p class="muted">This is a lineage record template, not a claim about the number of generations or specific relatives.</p>
+<p id="lineage-template-note" class="muted">This is a lineage record template, not a claim about the number of generations or specific relatives.</p>
+<div id="redmont-family" hidden>
+<h3>House Redmont · Family tree</h3>
+<p>Seven dated generations, from Summer 34 to Summer 127. Select any person to view their house of origin and connections.</p>
+<div class="family-legend" aria-label="House of origin colors">
+<span><i style="background:#a74d4d"></i>Redmont</span><span><i style="background:#78abd0"></i>Fieldflower</span><span><i style="background:#89b676"></i>Eastenburg</span><span><i style="background:#e0be63"></i>Westbrook</span><span><i style="background:#d2d0c4"></i>Valorn</span>
+</div>
+<p class="family-hint">Swipe across the tree to see every branch.</p>
+<div class="family-scroll" tabindex="0" aria-label="Scrollable Redmont family tree"><div class="family-chart" id="redmont-chart"></div></div>
+<div class="family-person" id="family-person" aria-live="polite"><h3 id="family-person-name"></h3><p id="family-person-origin"></p><p id="family-person-links"></p><p id="family-person-note"></p></div>
+<p class="muted">The Summer labels and connections follow the creator’s drawing. Exact birth and marriage dates are not yet specified. No member of House Frostwood has been part of Redmont’s royal family.</p>
+</div>
 <div class="guide-actions"><button id="lineage-profile" class="v7-button" type="button">Read kingdom profile</button><button id="lineage-capital" class="v7-button" type="button">Explore capital</button></div>
 </div>
 <h3 class="subheading">Recorded leaders of Westorium</h3>
@@ -483,11 +517,12 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <p>Work continues on the hand-drawn maps, the world encyclopedia, and the first novelette. The maps guide the stories, settlements and history of Valoria.</p>
 </article>
 <article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V4</h3><p>Expanded Great House profiles, a dedicated historical chronology and a refreshed book section. Ashford Keep 0.4 is also available to play.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V5 — Heraldry</h3><p>Official banners and words for the Five Great Houses and Valorn have been added to the nation profiles.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V6 — Explore Valoria</h3><p>A refreshed homepage, expanded settlement and kingdom navigation, improved encyclopedia search, an interactive Summer timeline and Ashford Keep 0.5.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7 — The World Gateway</h3><p>A cinematic homepage, interactive world atlas, connected encyclopedia profiles, game showcases, community feedback and a development roadmap.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7.1 — Mapping Ashford</h3><p>Ashford Keep has a confirmed place in Redmont, linked directly to its encyclopedia profile and game.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7.2 — Digital atlas</h3><p>A clean digital locator shows the relationship between Ashford Keep and Corntown.</p></article><article class="tile journal-update"><p class="journal-date">December 19, 2026</p><h3>Ashford Keep 0.6 — Roads of Redmont</h3><p>Explore a new coast, deliver goods between settlements, and master stamina, parries and mounted combat.</p></article><article class="tile journal-update"><p class="journal-date">December 19, 2026</p><h3>Website V7.22 — The World Guide</h3><p>Explore house records, travel between settlement reconstructions, discover temple traditions, compare historical maps, browse world statistics and visit the new reading room.</p></article>
+<article class="tile journal-update"><p class="journal-date">December 19, 2026</p><h3>Website V7.23 — The Redmont lineage</h3><p>Seven generations of the Redmont family are now recorded, with individual house colors and interactive profiles.</p></article>
 </section>
 </main>
 
 <dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><p id="profile-category" class="eyebrow"></p><h2 id="profile-title"></h2></div><button type="button" id="profile-close" class="v7-button" aria-label="Close profile">Close</button></div><p id="profile-description"></p><p id="profile-extra"></p><div class="v7-jumps" id="ashford-profile-links" hidden><button class="v7-button" id="ashford-profile-map" type="button">View on map</button><a class="v7-button" href="ashford.html">Play Ashford Keep</a></div><h3>Related entries</h3><div id="profile-related" class="profile-related"></div></dialog>
-<footer>VALORIA · Website V7.22 · A world in development</footer>
+<footer>VALORIA · Website V7.23 · A world in development</footer>
 
 <script>
 const records=[
@@ -1311,6 +1346,70 @@ function reader(){
 }
 readings.forEach((r,i)=>{const b=mk('button',r.title,'v7-button');b.onclick=()=>{book=i;page=0;reader()};$('reader-list').append(b)});
 $('reader-prev').onclick=()=>{if(page>0)page--;reader()};$('reader-next').onclick=()=>{if(page<readings[book].pages.length-1)page++;reader()};reader();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const shades={Redmont:'#a74d4d',Fieldflower:'#78abd0',Eastenburg:'#89b676',Westbrook:'#e0be63',Valorn:'#d2d0c4'};
+const years=[34,49,61,72,93,109,127];
+const members=[
+ ['rick','Rick','Redmont',34,310],['sarah34','Sarah','Fieldflower',34,560],
+ ['elizabeth','Elizabeth','Fieldflower',49,150],['john49','John','Redmont',49,310],['michael','Michael','Redmont',49,560],
+ ['susan','Susan','Redmont',61,150],['jacob','Jacob','Redmont',61,310],['mary','Mary','Eastenburg',61,500],
+ ['tomas','Tomas','Redmont',72,400],['madison','Madison','Westbrook',72,560],
+ ['sarah93','Sarah','Eastenburg',93,260],['tomas2','Tomas II','Redmont',93,400],
+ ['avery','Avery','Valorn',109,145],['tomas3','Tomas III','Redmont',109,260],['blair','Blair','Redmont',109,400],['john109','John','Westbrook',109,560],
+ ['tomas4','Tomas IIII','Redmont',127,260],['charlotte','Charlotte','Valorn',127,440]
+];
+const byId=new Map(members.map(m=>[m[0],m]));
+const y=m=>48+years.indexOf(m[3])*112;
+const edges=[
+ ['rick','sarah34'],['rick','john49'],['sarah34','michael'],
+ ['elizabeth','john49'],['john49','michael','dotted'],
+ ['elizabeth','susan'],['john49','jacob'],['jacob','mary'],
+ ['jacob','tomas','joint'],['mary','tomas','joint'],
+ ['tomas','madison'],['tomas','tomas2'],['sarah93','tomas2'],
+ ['sarah93','tomas3'],['tomas2','blair'],['avery','tomas3'],['blair','john109'],
+ ['tomas3','tomas4'],['tomas4','charlotte']
+];
+const chart=$('redmont-chart');
+const mk=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el};
+function line(x1,y1,x2,y2,dotted=false){
+ const d=mk('div',undefined,'family-line'+(dotted?' dotted':''));d.setAttribute('aria-hidden','true');d.style.left=x1+'px';d.style.top=y1+'px';d.style.width=Math.hypot(x2-x1,y2-y1)+'px';d.style.transform='rotate('+Math.atan2(y2-y1,x2-x1)*180/Math.PI+'deg)';chart.append(d);
+}
+for(const yr of years){
+ const label=mk('div',undefined,'family-year');label.style.top=(48+years.indexOf(yr)*112)+'px';label.append(mk('span','Summer'),mk('strong',String(yr)));chart.append(label);
+}
+const reign=mk('div',undefined,'family-reign');reign.style.top='450px';reign.append(mk('span','Summer 93 · Redmont begins ruling'));chart.append(reign);
+for(const [a,b,kind] of edges){
+ const m=byId.get(a),n=byId.get(b),x1=m[4],x2=n[4],y1=y(m),y2=y(n);
+ if(kind==='joint')continue;
+ if(y1===y2||x1===x2){line(x1,y1,x2,y2,kind==='dotted');}
+ else{const mid=(y1+y2)/2;line(x1,y1,x1,mid);line(x1,mid,x2,mid);line(x2,mid,x2,y2);}
+}
+const j=byId.get('jacob'),m=byId.get('mary'),t=byId.get('tomas'),jointY=y(j)+56;
+line(j[4],y(j),j[4],jointY);line(m[4],y(m),m[4],jointY);line(j[4],jointY,m[4],jointY);line(t[4],jointY,t[4],y(t));
+const nodeElements=new Map();
+function select(id){
+ const m=byId.get(id);if(!m)return;
+ for(const [key,b] of nodeElements)b.setAttribute('aria-pressed',String(key===id));
+ $('family-person').style.setProperty('--house',shades[m[2]]);
+ $('family-person-name').textContent=m[1];
+ $('family-person-origin').textContent='House of origin: '+m[2]+' · Summer '+m[3]+' generation';
+ const linked=edges.filter(e=>e[0]===id||e[1]===id).map(e=>byId.get(e[0]===id?e[1]:e[0])[1]+(e[2]==='dotted'?' (dotted link)':''));
+ $('family-person-links').textContent='Connected on the chart: '+linked.join(', ')+'.';
+ $('family-person-note').textContent=id==='tomas2'?'Redmont begins ruling in Summer 93.':id==='tomas4'?'Last recorded generation, Summer 127.':'';
+}
+for(const member of members){
+ const [id,name,house,summer,x]=member,b=mk('button',undefined,'family-node');b.type='button';b.style.left=x+'px';b.style.top=y(member)+'px';b.style.setProperty('--house',shades[house]);b.append(mk('span',name),mk('small',house));b.setAttribute('aria-label',name+', '+house+', Summer '+summer);b.onclick=()=>select(id);chart.append(b);nodeElements.set(id,b);
+}
+select('tomas4');
+function sync(){
+ const red=$('lineage-select').value==='Redmont';$('redmont-family').hidden=!red;$('lineage-template').hidden=red;$('lineage-template-note').hidden=red;
+}
+$('lineage-select').addEventListener('change',sync);sync();
 })();
 </script>
 </body>
