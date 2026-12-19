@@ -374,7 +374,7 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 </main>
 
 <dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><p id="profile-category" class="eyebrow"></p><h2 id="profile-title"></h2></div><button type="button" id="profile-close" class="v7-button" aria-label="Close profile">Close</button></div><p id="profile-description"></p><p id="profile-extra"></p><div class="v7-jumps" id="ashford-profile-links" hidden><button class="v7-button" id="ashford-profile-map" type="button">View on map</button><a class="v7-button" href="ashford.html">Play Ashford Keep</a></div><h3>Related entries</h3><div id="profile-related" class="profile-related"></div></dialog>
-<footer>VALORIA · Website V7.9 · A world in development</footer>
+<footer>VALORIA · Website V7.10 · A world in development</footer>
 
 <script>
 const records=[
@@ -773,9 +773,75 @@ function marrenport(){
  focus=MP(550,610);walk=MP(455,870);zoom=1;yaw=0;tilt=1.40;heading=0;lookPitch=0;mode='air';
 }
 
+// Highwatch, Summer 127: north-up geometry translated from the creator's city plan.
+const HW=(x,y)=>[(x-565)*.23,(y-620)*.23];
+function highwatch(){
+ const map=a=>a.map(([x,y])=>HW(x,y));
+ const outline=map([[219,234],[271,183],[354,145],[433,111],[523,98],[609,106],[687,127],[749,161],[799,213],[839,276],[868,347],[892,417],[905,465],[925,548],[941,630],[952,715],[969,805],[979,895],[978,967],[957,1028],[909,1065],[842,1085],[753,1105],[667,1120],[573,1137],[509,1135],[425,1114],[346,1101],[283,1076],[299,1038],[324,973],[346,903],[361,828],[371,745],[369,670],[365,587],[348,510],[326,449],[301,389],[270,323],[243,276]]);
+ const shore=map([[-1000,-1000],[219,-1000],[219,234],[243,276],[270,323],[301,389],[326,449],[348,510],[365,587],[369,670],[371,745],[361,828],[346,903],[324,973],[299,1038],[283,1076],[235,1141],[198,1220],[80,1500],[5,2000],[-1000,2000]]);
+ const wall=map([[219,234],[271,183],[354,145],[433,111],[523,98],[609,106],[687,127],[749,161],[799,213],[839,276],[868,347],[892,417],[902,452]]);
+ const wall2=map([[911,495],[925,548],[941,630],[952,715],[969,805],[979,895],[978,967],[957,1028],[909,1065],[842,1085],[753,1105],[667,1120],[573,1137],[509,1135],[425,1114],[346,1101],[283,1076]]);
+ const garden=map([[230,238],[360,158],[533,122],[631,139],[651,208],[718,291],[737,330],[688,388],[631,487],[577,514],[534,477],[407,525],[376,498],[330,402],[290,323]]);
+ const palace=map([[353,159],[631,142],[649,309],[370,356]]);
+ const military=map([[579,535],[815,506],[817,757],[733,758],[626,727],[553,686],[534,606]]);
+ const market=map([[397,552],[436,536],[464,595],[521,612],[501,701],[474,769],[429,813],[394,771]]);
+ const roads=[
+ [[300,355],[329,415],[353,490],[377,543],[379,617],[381,704],[378,783],[400,810],[434,833]],
+ [[379,543],[436,539],[499,536],[570,530],[640,516],[730,492],[805,484],[900,475],[1040,477]],
+ [[650,126],[688,189],[744,255],[781,325],[809,399],[833,484],[828,586],[824,684],[823,765]],
+ [[763,309],[716,365],[681,416],[642,483],[612,522]],
+ [[512,334],[506,393],[501,458],[505,489]],
+ [[510,592],[511,653],[502,697],[479,752],[445,817],[422,868],[416,910],[478,951],[574,970],[679,968],[781,958],[851,942],[879,907],[895,849],[902,786]],
+ [[502,697],[545,725],[614,750],[690,767],[768,783],[823,765],[887,767],[915,799]],
+ [[416,910],[461,920],[532,924],[610,916],[683,899],[756,874],[792,846],[807,808],[768,783]],
+ [[823,765],[871,777],[914,793],[906,868],[887,937],[853,976],[775,994],[681,1009],[583,1006],[495,984],[442,953],[416,910]]
+ ].map(map);
+ function inside(x,z,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)hit=!hit;}return hit;}
+ function dist(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);}
+ function lineDist(x,z,pts){let best=Infinity;for(let i=1;i<pts.length;i++)best=Math.min(best,dist(x,z,pts[i-1],pts[i]));return best;}
+ function poly(pts,c,y=0){face(pts.map(([x,z])=>p(x,y,z)),c,ground);}
+ function stroke(pts,w,c,y=0){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),u=-dz/L*w/2,v=dx/L*w/2;poly([[a[0]+u,a[1]+v],[b[0]+u,b[1]+v],[b[0]-u,b[1]-v],[a[0]-u,a[1]-v]],c,y);}for(const [x,z] of pts)poly(Array.from({length:12},(_,i)=>[x+Math.cos(i*Math.PI/6)*w/2,z+Math.sin(i*Math.PI/6)*w/2]),c,y);}
+ function block(a,b,w,h,color,y=0){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),u=-dz/L*w/2,v=dx/L*w/2;const q=[[a[0]+u,a[1]+v],[b[0]+u,b[1]+v],[b[0]-u,b[1]-v],[a[0]-u,a[1]-v]];for(let i=0;i<4;i++){let n=(i+1)%4;face([p(q[i][0],y,q[i][1]),p(q[n][0],y,q[n][1]),p(q[n][0],y+h,q[n][1]),p(q[i][0],y+h,q[i][1])],shade(color,.72+.08*i));}face(q.map(([x,z])=>p(x,y+h,z)),shade(color,1.16));}
+ rect(0,0,800,800,'#829965',-.08);poly(shore,'#5c8795',-.04);poly(outline,'#b7b39f',0);poly(garden,'#88a273',.002);
+ poly(palace,'#c7c6b4',.006);poly(military,'#93958d',.006);poly(market,'#cec4a8',.006);
+ for(const road of roads)stroke(road,4.5,'#ceb17a',.013);
+ // Three-sided fortified city, open to the water in the west.
+ for(const w of [wall,wall2])for(let i=1;i<w.length;i++){const a=w[i-1],b=w[i];block(a,b,5.5,8.2,'#777674');const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);for(let t=1;t<L;t+=4){let e=Math.min(L,t+1.8);block([a[0]+dx*t/L,a[1]+dz*t/L],[a[0]+dx*e/L,a[1]+dz*e/L],6.1,1.6,'#a19c90',8.2);}}
+ for(const v of [[902,452],[911,495]])tower(...HW(...v),13);
+ // Gatehouse lintel leaves the mapped east road open for walking.
+ const ga=HW(902,460),gb=HW(910,488);block(ga,gb,6,2.4,'#8a8274',8);
+ // Palace of Five Crowns: five colored wings corresponding to the drawing.
+ const center=HW(504,248),colors=['#6e9ab6','#c4a34e','#e0dbcc','#719467','#9c434b'];
+ for(let i=0;i<5;i++){const x=center[0]+(i-2)*10.8,z=center[1]+(i-2)*-.7;box(x,z,10.0,30,9.8,'#d0c6ae',0,true);box(x,z,10.8,30.8,1.35,colors[i],9.8);box(x,z+11,3.3,4.0,3.2,colors[i],11.0);for(let k=-2;k<=2;k++)box(x+k*1.7,z+15.2,.65,.35,3.1,'#b3a995',2.2);}
+ // Temple gardens northeast of the central castle.
+ const t=HW(649,385);rect(t[0],t[1],20,18,'#9eae80',.018);
+ const ta=HW(641,372);box(ta[0],ta[1],10.5,9.5,5.8,'#d3c8b0',0,true);box(ta[0],ta[1],11.2,10,1.1,'#a2977b',5.8);box(ta[0],ta[1],3.2,3.2,5,'#c7c2ad',5.8);
+ for(let i=0;i<9;i++){const r=11.6,a=i*Math.PI*2/9;tree(t[0]+Math.cos(a)*r,t[1]+Math.sin(a)*r,true);}
+ // Central red keep. Name on the sketch is not clear, so use a neutral label.
+ const k=HW(513,545);box(k[0],k[1],24,22,11.5,'#9c6159',0,true);box(k[0],k[1],25,23,1.5,'#913c46',11.5);
+ for(const a of [-12,12])for(const b of [-11,11]){const x=k[0]+a,z=k[1]+b;box(x,z,5.6,5.6,15,'#aa7168',0,true);box(x,z,6.1,6.1,1.3,'#93414a',15);}
+ box(k[0],k[1]+11.7,4.4,2.2,4.6,'#5d443a',0);
+ // The eight red structures inside the mapped military compound.
+ for(const [x,y] of [[632,607],[681,611],[717,628],[780,632],[598,682],[658,685],[723,696],[789,721]]){const a=HW(x,y);house(a[0],a[1],6.0,9.8,4.4,'#98444d','#bca99a');}
+ // Dock extends west into the water; street access and market follow the shore.
+ const dock=map([[245,532],[365,521],[366,579],[245,590]]);poly(dock,'#a98c64',.035);
+ for(const [x,y] of [[249,534],[250,586],[322,526],[323,583]]){const a=HW(x,y);box(a[0],a[1],.6,.6,1.2,'#77583b');}
+ for(const [x,y] of [[237,550],[219,586],[281,615]]){const a=HW(x,y);box(a[0],a[1],2.0,5.4,.7,'#72553d',.05);box(a[0],a[1],.2,.2,4.7,'#6a5035',.6);face([p(a[0],4.9,a[1]),p(a[0],1.5,a[1]+2.5),p(a[0],1.5,a[1])],'#e3dac3');}
+ for(const [x,y] of [[416,600],[443,642],[424,677],[446,717],[410,758]]){const a=HW(x,y);box(a[0],a[1],3.6,2.8,1.1,'#88694b');for(const i of [-1.4,1.4])box(a[0]+i,a[1],.25,.25,2.8,'#73593e');box(a[0],a[1],4.1,3.1,.26,['#a04f47','#c0a35c','#637d94'][Math.floor(rng()*3)],2.8);}
+ // Residential streets follow the drawn bends rather than a generic grid.
+ const roofs=['#864f47','#72544b','#8c6d57','#a0574b','#66615c'],walls=['#d4c6a7','#c4b49a','#b1a48c','#c9bda5'];
+ const edge=[...outline,outline[0]],reserved=[garden,palace,military,market];
+ function clear(x,z,w,d){const pad=Math.hypot(w,d)*.52;return [[x-w/2,z-d/2],[x+w/2,z-d/2],[x-w/2,z+d/2],[x+w/2,z+d/2]].every(([a,b])=>inside(a,b,outline))&&lineDist(x,z,edge)>pad+2.7&&roads.every(r=>lineDist(x,z,r)>pad+1.6)&&reserved.every(r=>!inside(x,z,r)&&lineDist(x,z,[...r,r[0]])>pad*.75)&&!objects.some(o=>Math.abs(x-o[0])<o[2]+w/2+.65&&Math.abs(z-o[1])<o[3]+d/2+.65);}
+ for(let i=0;i<12500;i++){const x=-75+rng()*180,z=-110+rng()*235,w=3.0+rng()*2.5,d=3.8+rng()*2.5;if(clear(x,z,w,d))house(x,z,w,d,3.3+rng()*3.6,roofs[Math.floor(rng()*5)],walls[Math.floor(rng()*4)]);}
+ for(let i=0;i<90;i++){const x=-110+rng()*245,z=-140+rng()*275;if(!inside(x,z,outline)&&!inside(x,z,shore)&&lineDist(x,z,edge)>8)tree(x,z,rng()>.5);}
+ marrenWalk=(x,z)=>{const dry=!inside(x,z,shore)||inside(x,z,dock);return Math.abs(x)<170&&Math.abs(z)<170&&dry&&[wall,wall2].every(r=>lineDist(x,z,r)>3.2)&&!objects.some(o=>Math.abs(x-o[0])<o[2]&&Math.abs(z-o[1])<o[3]);};
+ for(const [name,x,y] of [['Palace of Five Crowns',504,248],['Temple grounds',649,385],['Central keep',513,545],['Military district',701,653],['Market',439,695],['Dock',307,557],['East gate',905,476],['Southern neighborhoods',607,1027]])point(name,...HW(x,y));
+ focus=HW(565,620);walk=HW(470,675);zoom=1;yaw=0;tilt=1.4;heading=0;lookPitch=0;mode='air';
+}
+
 function build(name){
  current=name;cfg=configs[name];rng=random([...name].reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),11));faces=[];ground=[];objects=[];landmarks=[];
- const [region,type,size,setting]=cfg; marrenWalk=null; if(name==='Marrenport'){marrenport();}else{const coast=type.includes('harbor')||type==='canal', river=type==='river'||type==='canal', fort=type==='fort'||type==='keep', major=type.includes('capital')||type==='canal'||type==='temple', cold=region==='Frostwood';
+ const [region,type,size,setting]=cfg; marrenWalk=null; if(name==='Marrenport'){marrenport();}else if(name==='Highwatch'){highwatch();}else{const coast=type.includes('harbor')||type==='canal', river=type==='river'||type==='canal', fort=type==='fort'||type==='keep', major=type.includes('capital')||type==='canal'||type==='temple', cold=region==='Frostwood';
  const grass=cold?'#85957d':type==='forest'?'#617f53':'#819361', extent=size*9+8, waterX=type==='canal'?extent*.86:extent*.65;
  rect(0,0,560,560,grass,-.08);
  for(let z=-105;z<=105;z+=12)for(let x=-105;x<=105;x+=12){rect(x,z,12,12,shade(grass,.91+rng()*.15),-.06);}
@@ -801,14 +867,14 @@ function build(name){
  for(let i=0;i<110;i++){let x=(rng()-.5)*190,z=(rng()-.5)*190;if(Math.abs(x)<extent+5&&Math.abs(z)<extent+5||coast&&x>waterX-4||river&&!coast&&Math.abs(x-waterX)<6)continue;tree(x,z,cold||type==='forest');}
  if(type==='canal'){rect(0,0,8,extent*2+10,'#547f88',.028);rect((waterX-extent)/2,24,extent+waterX,4,'#547f88',.029);rect(-22,-24,44,3.6,'#547f88',.029);for(let z=-48;z<=48;z+=24)rect(0,z,11,3.4,'#aa947a',.04);for(let x=-48;x<waterX;x+=24)rect(x,24,3.4,7,'#aa947a',.04);point('River bridge',0,0);point('Canal district',-24,21);}
  point('Main road',type==='canal'?-12:0,12);focus=[-6,-5];walk=[0,14];zoom=1;yaw=.65;tilt=.75;heading=0;lookPitch=0;mode='air';}
- $('town-title').textContent=name;$('town-subtitle').textContent=region+' · '+setting;$('town-select').value=name;dialog.querySelector('.town-note').textContent=name==='Marrenport'?'Layout follows the creator’s north-up map. Individual building designs and scale remain illustrative.':'Illustrative 3D reconstruction. Buildings, streets and scale are provisional, not official canon.';
+ $('town-title').textContent=name;$('town-subtitle').textContent=region+' · '+setting;$('town-select').value=name;dialog.querySelector('.town-note').textContent=['Marrenport','Highwatch'].includes(name)?'Layout follows the creator’s north-up map. Individual building designs and scale remain illustrative.':'Illustrative 3D reconstruction. Buildings, streets and scale are provisional, not official canon.';
  const list=$('town-landmarks');list.replaceChildren();for(const l of landmarks){const b=document.createElement('button');b.textContent=l.name;b.type='button';b.onclick=()=>{focus=[l.x,l.z];walk=[l.x,l.z];if(mode==='street')nudgeWalk();dirty=true;};list.append(b);}syncMode();
 }
-function nudgeWalk(){if(!allowed(walk[0],walk[1])){for(let r=1;r<(current==='Marrenport'?36:16);r++)for(let i=0;i<16;i++){let a=i*Math.PI/8,x=walk[0]+r*Math.cos(a),z=walk[1]+r*Math.sin(a);if(allowed(x,z)){walk=[x,z];return;}}walk=current==='Marrenport'?MP(455,870):[0,14];}}
+function nudgeWalk(){if(!allowed(walk[0],walk[1])){for(let r=1;r<(['Marrenport','Highwatch'].includes(current)?36:16);r++)for(let i=0;i<16;i++){let a=i*Math.PI/8,x=walk[0]+r*Math.cos(a),z=walk[1]+r*Math.sin(a);if(allowed(x,z)){walk=[x,z];return;}}walk=current==='Marrenport'?MP(455,870):current==='Highwatch'?HW(470,675):[0,14];}}
 function allowed(x,z){if(marrenWalk)return marrenWalk(x,z);return Math.abs(x)<115&&Math.abs(z)<115&&(!cfg[1].includes('harbor')&&cfg[1]!=='canal'||x<(cfg[1]==='canal'?(cfg[2]*9+8)*.86:cfg[2]*9*.65+8*.65)-.65)&&!(cfg[1]==='canal'&&Math.abs(x)<4&&Math.abs(z-Math.round(z/24)*24)>1.7)&&!(cfg[1]==='canal'&&Math.abs(z-24)<2&&Math.abs(x-Math.round(x/24)*24)>1.7)&&!objects.some(o=>Math.abs(x-o[0])<o[2]&&Math.abs(z-o[1])<o[3]);}
 function syncMode(){const air=mode==='air';$('town-air').setAttribute('aria-pressed',air);$('town-street').setAttribute('aria-pressed',!air);$('town-help').textContent=air?'Drag to orbit · Arrows to pan · Scroll or +/− to zoom':'Drag to look around · WASD or arrows to walk · Tap a landmark to travel';dirty=true;}
 function camera(){
- if(mode==='air'){const scale=Math.min(W,H)/((current==='Marrenport'?295:cfg[2]*15+37)/zoom),s=Math.sin(yaw),c=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt);
+ if(mode==='air'){const scale=Math.min(W,H)/((current==='Marrenport'?295:current==='Highwatch'?285:cfg[2]*15+37)/zoom),s=Math.sin(yaw),c=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt);
  return {perspective:false,transform(v){const x=v[0]-focus[0],z=v[2]-focus[1];const d=x*s+z*c;return [x*c-z*s,v[1]*ct-d*st,d*ct+v[1]*st];},project(v){return [W/2+v[0]*scale,H*.49-v[1]*scale];}};}
  const s=Math.sin(heading),c=Math.cos(heading),sp=Math.sin(lookPitch),cp=Math.cos(lookPitch),focal=H*.78;
  return {perspective:true,transform(v){const x=v[0]-walk[0],z=v[2]-walk[1],y=v[1]-1.8,d=x*s-z*c;return [x*c+z*s,y*cp-d*sp,-(d*cp+y*sp)];},project(v){return [W/2+v[0]*focal/-v[2],H*.48-v[1]*focal/-v[2]];}};
@@ -822,10 +888,10 @@ function render(){const cam=camera(),grad=ctx.createLinearGradient(0,0,0,H);grad
  const bearing=((mode==='air'?yaw:heading)*180/Math.PI+360)%360;$('town-compass').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]+' · '+(mode==='air'?'Aerial':'Street');$('town-location').textContent=mode==='air'?Math.round(zoom*100)+'% · '+current:current+' · Street level';
 }
 function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const d=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);dirty=true;}
-function loop(t){if(!dialog.open){raf=0;return;}const dt=Math.min(.05,(t-last)/1000||0);last=t;let x=+keys.has('right')-+keys.has('left'),z=+keys.has('down')-+keys.has('up');if(x||z){if(mode==='air'){const s=Math.sin(yaw),c=Math.cos(yaw);focus[0]+=dt*35/zoom*(x*c+z*s);focus[1]+=dt*35/zoom*(-x*s+z*c);focus=focus.map(v=>Math.max(current==='Marrenport'?-165:-100,Math.min(current==='Marrenport'?165:100,v)));}else{const s=Math.sin(heading),c=Math.cos(heading),dx=dt*8*(x*c-z*s),dz=dt*8*(x*s+z*c);if(allowed(walk[0]+dx,walk[1]))walk[0]+=dx;if(allowed(walk[0],walk[1]+dz))walk[1]+=dz;}dirty=true;}if(dirty){render();dirty=false;}raf=requestAnimationFrame(loop);}
+function loop(t){if(!dialog.open){raf=0;return;}const dt=Math.min(.05,(t-last)/1000||0);last=t;let x=+keys.has('right')-+keys.has('left'),z=+keys.has('down')-+keys.has('up');if(x||z){if(mode==='air'){const s=Math.sin(yaw),c=Math.cos(yaw);focus[0]+=dt*35/zoom*(x*c+z*s);focus[1]+=dt*35/zoom*(-x*s+z*c);focus=focus.map(v=>Math.max(['Marrenport','Highwatch'].includes(current)?-165:-100,Math.min(['Marrenport','Highwatch'].includes(current)?165:100,v)));}else{const s=Math.sin(heading),c=Math.cos(heading),dx=dt*8*(x*c-z*s),dz=dt*8*(x*s+z*c);if(allowed(walk[0]+dx,walk[1]))walk[0]+=dx;if(allowed(walk[0],walk[1]+dz))walk[1]+=dz;}dirty=true;}if(dirty){render();dirty=false;}raf=requestAnimationFrame(loop);}
 function open(name){name=aliases[name]||name;if(!configs[name])return;build(name);if(!dialog.open)dialog.showModal();resize();if(!raf){last=performance.now();raf=requestAnimationFrame(loop);}canvas.focus({preventScroll:true});}
 function changeZoom(mult){if(mode==='air'){zoom=Math.max(.55,Math.min(4.5,zoom*mult));}else{const n=mult>1?3:-3,x=walk[0]+Math.sin(heading)*n,z=walk[1]-Math.cos(heading)*n;if(allowed(x,z))walk=[x,z];}dirty=true;}
-$('town-select').onchange=e=>build(e.target.value);$('town-close').onclick=()=>dialog.close();$('town-reset').onclick=()=>build(current);$('town-air').onclick=()=>{if(mode==='street')focus=[...walk];mode='air';syncMode();};$('town-street').onclick=()=>{if(mode==='air')walk=[...focus];mode='street';nudgeWalk();syncMode();};$('town-plus').onclick=()=>changeZoom(1.25);$('town-minus').onclick=()=>changeZoom(.8);
+$('town-select').onchange=e=>build(e.target.value);$('town-close').onclick=()=>dialog.close();$('town-reset').onclick=()=>build(current);$('town-air').onclick=()=>{if(mode==='street')focus=[...walk];mode='air';syncMode();};$('town-street').onclick=()=>{if(mode==='air'){walk=[...focus];if(current==='Highwatch'&&Math.hypot(focus[0],focus[1])<3){walk=HW(389,747);heading=.38;}}mode='street';nudgeWalk();syncMode();};$('town-plus').onclick=()=>changeZoom(1.25);$('town-minus').onclick=()=>changeZoom(.8);
 let pointer=null;canvas.addEventListener('pointerdown',e=>{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!pointer)return;const dx=e.clientX-pointer[0],dy=e.clientY-pointer[1];pointer=[e.clientX,e.clientY];if(mode==='air'){yaw-=dx*.007;tilt=Math.max(.34,Math.min(1.45,tilt+dy*.006));}else{heading+=dx*.006;lookPitch=Math.max(-.55,Math.min(.55,lookPitch-dy*.004));}dirty=true;});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>pointer=null);
