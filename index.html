@@ -179,6 +179,43 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 .west-map-label{fill:#fff2d2;stroke:#26342d;stroke-width:2.7px;paint-order:stroke;font:bold 8.3px Georgia,serif;stroke-linejoin:round}
 @media(max-width:680px){.west-map-grid{grid-template-columns:1fr}.west-map-grid>div:first-child svg{max-height:440px}}
 </style>
+<style>
+/* World Guide V7.22 */
+.guide-panel{background:#202820;border:1px solid #61553b;border-radius:9px;padding:clamp(16px,3vw,28px);margin-top:18px}
+.guide-jumps{margin-top:22px}
+.guide-select{display:block;width:100%;max-width:480px;margin:8px 0 20px;background:#2d392d;color:#f0e3ca;border:1px solid #927b50;border-radius:6px;padding:12px;font:inherit}
+.guide-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.guide-actions .v7-button{margin:0;white-space:normal}
+.lineage-header{display:flex;align-items:center;gap:18px;margin:20px 0}
+.lineage-header img{width:74px;max-height:100px;object-fit:contain}
+.lineage-header p{margin:0;color:#c6c5b6}
+.lineage-tree{display:grid;justify-items:center;padding:18px 8px;border:1px solid #4e5747;border-radius:6px;background:#17221c}
+.lineage-node{width:min(100%,340px);padding:11px;text-align:center;background:#303c2e;border:1px solid #ad945f;border-radius:5px}
+.lineage-node small,.lineage-node strong{display:block}.lineage-node small{color:#c2b79e;font:13px Arial,sans-serif;margin-bottom:5px}.lineage-node.unknown{border-style:dashed;background:transparent}.lineage-connector{width:1px;height:20px;background:#907a50}
+.journey-layout,.reader-layout,.historical-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.journey-stops,.reader-list{display:grid;gap:8px}
+.journey-stops button,.reader-list button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;justify-content:start}
+.journey-stops .step-num{font:12px Arial,sans-serif;border:1px solid #8f7956;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none}
+.journey-detail{padding:20px;background:linear-gradient(150deg,#303d2b,#202820);border:1px solid #796745;border-radius:7px}
+.journey-detail .cta{display:inline-block;max-width:100%;white-space:normal}
+.guide-panel button[aria-pressed=true],.faith-grid button[aria-pressed=true]{background:#d8b878;color:#19231b;border-color:#e0c58e}
+.guide-panel button:disabled{opacity:.42;cursor:not-allowed}
+.faith-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+.faith-grid button{min-width:0;background:#252f25;border:1px solid #635738;color:#e9d7b1;border-radius:7px;padding:13px 4px;font:inherit;cursor:pointer}
+.faith-swatch{width:32px;height:32px;border:1px solid #b5ad97;border-radius:50%;display:block;margin:0 auto 10px}
+.faith-detail{border-left:4px solid #d8b878}
+.history-map-preview{background:#1b2b26;border:1px solid #766545;border-radius:6px;overflow:hidden;margin-top:16px}
+.history-map-preview svg{width:100%;height:auto;max-height:460px;display:block}
+.historical-grid>div:nth-child(2){padding-top:18px;min-width:0}
+.stats-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.stats-hero>div{background:#29362a;border:1px solid #6b5b40;border-radius:7px;padding:17px;display:grid}
+.stats-hero strong{font-size:clamp(22px,4vw,34px);color:#e6c995;line-height:1.2}
+.stats-hero span{font-size:14px;margin-top:7px}
+.stat-table-wrap{overflow-x:auto}.stat-table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}.stat-table td,.stat-table th{padding:12px 9px;border-bottom:1px solid #4d5846;vertical-align:top}.stat-table th{color:#e4c891}.stat-table td:last-child{color:#e2d9c5}
+.reading-room{scroll-margin-top:100px}.reader-paper{min-width:0;background:#ddd0ac;color:#2b2c20;border:2px solid #ac9061;padding:clamp(18px,4vw,32px);border-radius:4px}.reader-paper h3{font-size:27px;color:#413422}.reader-paper .muted,.reader-paper .eyebrow{color:#62583e}.reader-paper p{line-height:1.75}.reader-paper .v7-button{background:#433b2c;color:#f7e5be;border-color:#80704e}.reader-paper #reader-body{min-height:120px}
+#journal .tile:last-child{margin-top:14px}
+@media(max-width:660px){.journey-layout,.reader-layout,.historical-grid{grid-template-columns:1fr;gap:14px}.faith-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-panel{padding:14px}.stat-table{font-size:13px}.stat-table th,.stat-table td{padding:9px 5px}.reading-room{scroll-margin-top:20px}}
+</style>
 </head>
 <body>
 <header>
@@ -189,6 +226,7 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <a href="#atlas">Atlas</a>
 <a href="#lore">Encyclopedia</a>
 <a href="#history">History</a>
+<a href="#world-guide">World Guide</a>
 <a href="#adventures">Adventures</a>
 <a href="#games">Games</a>
 <a href="#books">Books</a>
@@ -301,6 +339,61 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 </div>
 </section>
 
+<section id="world-guide" aria-labelledby="guide-title">
+<p class="eyebrow">Explore the world</p><h2 id="guide-title">The World Guide</h2>
+<div class="quick-grid guide-jumps">
+<a href="#dynasties"><strong>Houses &amp; lineages</strong><span>Explore royal records.</span></a>
+<a href="#journeys"><strong>Settlement journeys</strong><span>Visit towns in 3D.</span></a>
+<a href="#religion"><strong>Faith &amp; temples</strong><span>Discover the Eternal Cycle.</span></a>
+<a href="#historical-atlas"><strong>Historical atlas</strong><span>Compare recorded Summers.</span></a>
+<a href="#world-statistics"><strong>World statistics</strong><span>Population, economy and defense.</span></a>
+<a href="#reading-room"><strong>Reading room</strong><span>Stories and historical accounts.</span></a>
+</div>
+</section>
+<section id="dynasties">
+<h2>Houses &amp; lineages</h2>
+<p>Explore the ruling houses and their recorded relationships. Personal names and succession dates are added as they become part of the public history.</p>
+<div class="guide-panel">
+<label for="lineage-select">Ruling house or kingdom</label>
+<select id="lineage-select" class="guide-select"><option>Redmont</option><option>Fieldflower</option><option>Westbrook</option><option>Eastenburg</option><option>Frostwood</option><option>Valorn</option></select>
+<div class="lineage-header"><img id="lineage-banner" alt="" hidden><div><h3 id="lineage-name"></h3><p id="lineage-role"></p></div></div>
+<div class="lineage-tree" aria-label="Family record structure">
+<div class="lineage-node unknown"><small>Founding generation</small><strong>Not recorded</strong></div>
+<div class="lineage-connector"></div>
+<div class="lineage-node"><small>Ruling line</small><strong id="lineage-house"></strong></div>
+<div class="lineage-connector"></div>
+<div class="lineage-node unknown"><small>Current ruler &amp; descendants</small><strong>Names not published</strong></div>
+</div>
+<p class="muted">This is a lineage record template, not a claim about the number of generations or specific relatives.</p>
+<div class="guide-actions"><button id="lineage-profile" class="v7-button" type="button">Read kingdom profile</button><button id="lineage-capital" class="v7-button" type="button">Explore capital</button></div>
+</div>
+<h3 class="subheading">Recorded leaders of Westorium</h3>
+<div class="grid"><article class="tile"><h3>Al Rivers</h3><p>Leader of Discovery.</p><button class="v7-button" data-guide-profile="Al Rivers">Read profile</button></article><article class="tile"><h3>Rob Lockwood</h3><p>Leader of Rob’s Crossroads.</p><button class="v7-button" data-guide-profile="Rob Lockwood">Read profile</button></article><article class="tile"><h3>William Sterling</h3><p>Governor of Stonegate.</p><button class="v7-button" data-guide-profile="William Sterling">Read profile</button></article></div>
+</section>
+<section id="journeys">
+<h2>Explore the settlements</h2><p>Choose a region, follow a suggested sightseeing itinerary, and step into the existing 3D aerial or street views. Stops are a browsing order, not verified travel routes or distances.</p>
+<div class="guide-panel">
+<label for="journey-region">Choose a region</label><select class="guide-select" id="journey-region"></select>
+<div class="journey-layout"><div id="journey-stops" class="journey-stops" aria-label="Select a settlement"></div><div class="journey-detail"><p id="journey-count" class="eyebrow"></p><h3 id="journey-title"></h3><p id="journey-description"></p><button class="cta primary" id="journey-visit" type="button">Explore in 3D</button><div class="guide-actions"><button class="v7-button" id="journey-prev">← Previous</button><button class="v7-button" id="journey-next">Next →</button></div></div></div>
+</div>
+</section>
+<section id="religion">
+<h2>Faith &amp; temples</h2><p>The Eternal Cycle follows five publicly recognized deities representing the stages of life.</p>
+<div class="faith-grid" id="faith-grid"></div>
+<div class="guide-panel faith-detail" id="faith-detail" aria-live="polite"><h3 id="faith-name"></h3><p id="faith-description"></p><button id="faith-profile" class="v7-button">Read encyclopedia profile</button></div>
+<div class="grid" style="margin-top:16px"><article class="tile"><h3>Temple traditions</h3><p>Five temples surround a major temple. The temple guards are divided into five sections, each associated with a divine color.</p><button class="v7-button" data-guide-profile="Temples of the Eternal Cycle">Temple record</button></article><article class="tile"><h3>The Fifth City</h3><p>A major religious center of the Eternal Cycle.</p><button class="v7-button" data-guide-visit="The Fifth City">Explore in 3D</button></article><article class="tile"><h3>The Grey Watcher</h3><p>Whispers speak of a mysterious figure beyond the five. His nature is not part of the public temple teachings.</p></article></div>
+</section>
+<section id="historical-atlas">
+<h2>Historical political atlas</h2><p>Explore the original political-map reconstructions and recorded changes over time.</p>
+<div class="guide-panel"><div class="guide-actions" id="atlas-years"><button class="v7-button" data-guide-year="34">Summer 34</button><button class="v7-button" data-guide-year="39">Summer 39</button><button class="v7-button" data-guide-year="43">Summer 43</button><button class="v7-button" data-guide-year="127">Summer 127</button></div>
+<div class="historical-grid"><div class="history-map-preview" id="guide-map-preview"></div><div><p class="eyebrow" id="guide-map-kicker"></p><h3 id="guide-map-title"></h3><p id="guide-map-description"></p><ul id="guide-map-events"></ul><p class="muted" id="guide-map-note"></p><button class="v7-button" id="guide-map-open">Open interactive map</button></div></div></div>
+</section>
+<section id="world-statistics">
+<h2>World statistics</h2><p>Figures come from the world’s established records. Unknown figures are not estimated.</p>
+<div class="stats-hero"><div><strong>5</strong><span>Great Houses</span></div><div><strong>2</strong><span>Known landmasses</span></div><div><strong>~40,000</strong><span>Marrenport residents</span></div><div><strong>50</strong><span>Western Expedition crew</span></div></div>
+<div class="guide-panel"><label for="world-stat-filter">View records</label><select class="guide-select" id="world-stat-filter"><option value="all">All records</option><option>Population</option><option>Government</option><option>Defense</option><option>Economy</option><option>Geography</option></select><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>Place or institution</th><th>Record</th><th>Known value</th></tr></thead><tbody id="world-stat-body"></tbody></table></div></div>
+</section>
+
 <section id="lore">
 <p class="eyebrow">History and culture</p>
 <h2>The Encyclopedia</h2>
@@ -377,7 +470,10 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <article class="roadmap-card released" data-roadmap-game="website"><small>Website · V7</small><h3>The world gateway</h3><ul><li>Interactive atlas and profiles</li><li>Game showcases</li><li>Community feedback and roadmap</li></ul><a href="#community">Share your ideas</a></article>
 </div></section>
 
-<section id="books"><h2>Books &amp; Stories</h2><div class="book-feature"><div class="book-cover" aria-label="Decorative placeholder for the untitled Westorium story"><span>VALORIA</span><div class="book-ornament">✦</div><strong>WESTORIUM</strong><span>A story from the western frontier</span></div><div><p class="eyebrow">Novelette No. 1 · Draft in progress</p><h3>The Westorium Story</h3><p>Across the western sea, settlers attempt to build a new life on a land they scarcely understand. Discovery and the inland settlements face uncertain loyalties, rival ambitions and the demands of survival.</p><p>The official title and release date have not been announced.</p><details><summary>About the story</summary><p>Set in the early years of Westorium, the story follows the growing settlements and the uncertain future of the western frontier. The manuscript is being written by the creator; plot developments remain unpublished.</p></details><a class="cta" href="#westorium">Explore the setting</a></div></div></section>
+<section id="books"><h2>Books &amp; Stories</h2><div class="book-feature"><div class="book-cover" aria-label="Decorative placeholder for the untitled Westorium story"><span>VALORIA</span><div class="book-ornament">✦</div><strong>WESTORIUM</strong><span>A story from the western frontier</span></div><div><p class="eyebrow">Novelette No. 1 · Draft in progress</p><h3>The Westorium Story</h3><p>Across the western sea, settlers attempt to build a new life on a land they scarcely understand. Discovery and the inland settlements face uncertain loyalties, rival ambitions and the demands of survival.</p><p>The official title and release date have not been announced.</p><details><summary>About the story</summary><p>Set in the early years of Westorium, the story follows the growing settlements and the uncertain future of the western frontier. The manuscript is being written by the creator; plot developments remain unpublished.</p></details><a class="cta" href="#westorium">Explore the setting</a></div></div><div id="reading-room" class="guide-panel reading-room">
+<h3>Reading room</h3><p>Browse short historical accounts and the first story's premise. The novelette itself is still in development.</p>
+<div class="reader-layout"><div id="reader-list" class="reader-list" aria-label="Choose a reading"></div><article class="reader-paper" aria-labelledby="reader-title"><p id="reader-type" class="eyebrow"></p><h3 id="reader-title"></h3><p id="reader-subtitle" class="muted"></p><div id="reader-body"></div><div class="guide-actions"><button id="reader-prev" class="v7-button">← Previous page</button><button id="reader-next" class="v7-button">Next page →</button></div><p id="reader-page" class="muted" aria-live="polite"></p></article></div></div>
+</section>
 <section id="journal">
 <p class="eyebrow">From the creator</p>
 <h2>Development Journal</h2>
@@ -386,11 +482,12 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <h3>Building the world</h3>
 <p>Work continues on the hand-drawn maps, the world encyclopedia, and the first novelette. The maps guide the stories, settlements and history of Valoria.</p>
 </article>
-<article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V4</h3><p>Expanded Great House profiles, a dedicated historical chronology and a refreshed book section. Ashford Keep 0.4 is also available to play.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V5 — Heraldry</h3><p>Official banners and words for the Five Great Houses and Valorn have been added to the nation profiles.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V6 — Explore Valoria</h3><p>A refreshed homepage, expanded settlement and kingdom navigation, improved encyclopedia search, an interactive Summer timeline and Ashford Keep 0.5.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7 — The World Gateway</h3><p>A cinematic homepage, interactive world atlas, connected encyclopedia profiles, game showcases, community feedback and a development roadmap.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7.1 — Mapping Ashford</h3><p>Ashford Keep has a confirmed place in Redmont, linked directly to its encyclopedia profile and game.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7.2 — Digital atlas</h3><p>A clean digital locator shows the relationship between Ashford Keep and Corntown.</p></article><article class="tile journal-update"><p class="journal-date">December 19, 2026</p><h3>Ashford Keep 0.6 — Roads of Redmont</h3><p>Explore a new coast, deliver goods between settlements, and master stamina, parries and mounted combat.</p></article></section>
+<article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V4</h3><p>Expanded Great House profiles, a dedicated historical chronology and a refreshed book section. Ashford Keep 0.4 is also available to play.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V5 — Heraldry</h3><p>Official banners and words for the Five Great Houses and Valorn have been added to the nation profiles.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V6 — Explore Valoria</h3><p>A refreshed homepage, expanded settlement and kingdom navigation, improved encyclopedia search, an interactive Summer timeline and Ashford Keep 0.5.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7 — The World Gateway</h3><p>A cinematic homepage, interactive world atlas, connected encyclopedia profiles, game showcases, community feedback and a development roadmap.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7.1 — Mapping Ashford</h3><p>Ashford Keep has a confirmed place in Redmont, linked directly to its encyclopedia profile and game.</p></article><article class="tile journal-update"><p class="journal-date">December 18, 2026</p><h3>Website V7.2 — Digital atlas</h3><p>A clean digital locator shows the relationship between Ashford Keep and Corntown.</p></article><article class="tile journal-update"><p class="journal-date">December 19, 2026</p><h3>Ashford Keep 0.6 — Roads of Redmont</h3><p>Explore a new coast, deliver goods between settlements, and master stamina, parries and mounted combat.</p></article><article class="tile journal-update"><p class="journal-date">December 19, 2026</p><h3>Website V7.22 — The World Guide</h3><p>Explore house records, travel between settlement reconstructions, discover temple traditions, compare historical maps, browse world statistics and visit the new reading room.</p></article>
+</section>
 </main>
 
 <dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><p id="profile-category" class="eyebrow"></p><h2 id="profile-title"></h2></div><button type="button" id="profile-close" class="v7-button" aria-label="Close profile">Close</button></div><p id="profile-description"></p><p id="profile-extra"></p><div class="v7-jumps" id="ashford-profile-links" hidden><button class="v7-button" id="ashford-profile-map" type="button">View on map</button><a class="v7-button" href="ashford.html">Play Ashford Keep</a></div><h3>Related entries</h3><div id="profile-related" class="profile-related"></div></dialog>
-<footer>VALORIA · Website V7.21 · A world in development</footer>
+<footer>VALORIA · Website V7.22 · A world in development</footer>
 
 <script>
 const records=[
@@ -1091,6 +1188,130 @@ for(const el of document.querySelectorAll('[data-politic-kind]')){const choose=(
 
 })();
 
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const buttons=(root,callback)=>root.querySelectorAll('button').forEach(b=>b.onclick=()=>callback(b));
+const houses={
+ Redmont:['Highwatch','One of the Five Great Houses.'],
+ Fieldflower:['Rosecourt','One of the Five Great Houses.'],
+ Westbrook:['Westwater','One of the Five Great Houses.'],
+ Eastenburg:['Alderburg','One of the Five Great Houses.'],
+ Frostwood:['Silverpine','One of the Five Great Houses.'],
+ Valorn:[null,'The ancient independent kingdom, outside the Five Great Houses.']
+};
+function lineage(){
+ const n=$('lineage-select').value, h=houses[n], img=[...document.querySelectorAll('.house-banner')].find(x=>(x.alt||'').toLowerCase().includes(n.toLowerCase()));
+ $('lineage-name').textContent=n;$('lineage-role').textContent=h[1];$('lineage-house').textContent=n==='Valorn'?'Valorn royal line':'House '+n;
+ $('lineage-banner').hidden=!img;if(img){$('lineage-banner').src=img.src;$('lineage-banner').alt=n+' banner';}else{$('lineage-banner').removeAttribute('src');}
+ $('lineage-capital').hidden=!h[0];$('lineage-capital').textContent=h[0]?'Explore '+h[0]:'Explore capital';
+}
+$('lineage-select').onchange=lineage;$('lineage-profile').onclick=()=>openProfile($('lineage-select').value);
+$('lineage-capital').onclick=()=>{const n=houses[$('lineage-select').value][0];if(n)window.townExplore(n);};lineage();
+const routes={
+ 'Westorium':['Discovery',"Rob's Crossroads",'Stonegate',"Lumberjack's Square"],
+ 'Redmont':['Highwatch','Bayguard','Fisherman’s Haven','Ashford','Corntown','Southport','Fort Gardener','Oakmere','Millbrook','Stonefield'],
+ 'Fieldflower':['Rosecourt','Marrenport','Eastland','World’s Edge'],
+ 'Eastenburg':['Alderburg','Greenefield','Border Watch','Rivergate'],
+ 'Westbrook':['Westwater','Ironford'],
+ 'Frostwood':['Silverpine','Cold Harbor'],
+ 'Religious centers':['The Fifth City']
+};
+Object.keys(routes).forEach(n=>{const o=mk('option',n);o.value=n;$('journey-region').append(o)});
+let stop=0;
+function townDescription(n,region){
+ const aliases={'Ashford':'Ashford Keep','Fisherman’s Haven':"Fisherman's Haven",'World’s Edge':"World's Edge"};
+ const r=records.find(x=>x[0]===n)||records.find(x=>x[0]===(aliases[n]||n));return r?r[2]:'Explore the illustrative streets and landmarks of this settlement in '+region+'.';
+}
+function journey(){
+ const region=$('journey-region').value,list=routes[region];stop=Math.max(0,Math.min(stop,list.length-1));const n=list[stop];
+ $('journey-stops').replaceChildren();list.forEach((name,i)=>{const b=mk('button',undefined,'v7-button');b.type='button';b.setAttribute('aria-pressed',String(i===stop));b.append(mk('span',String(i+1),'step-num'),mk('span',name));b.onclick=()=>{stop=i;journey()};$('journey-stops').append(b)});
+ $('journey-count').textContent='Stop '+(stop+1)+' of '+list.length+' · '+region;$('journey-title').textContent=n;$('journey-description').textContent=townDescription(n,region);
+ $('journey-prev').disabled=stop===0;$('journey-next').disabled=stop===list.length-1;
+}
+$('journey-region').onchange=()=>{stop=0;journey()};$('journey-prev').onclick=()=>{stop--;journey()};$('journey-next').onclick=()=>{stop++;journey()};
+$('journey-visit').onclick=()=>window.townExplore(routes[$('journey-region').value][stop]);journey();
+const gods=[['Birth','#f2eee2','Beginnings and the start of life.'],['Growth','#76a06b','Life, development and renewal.'],['Love','#df9696','Love and the bonds between people.'],['Struggle','#9b343c','Hardship and the challenges of life.'],['Death','#151516','Endings and the closing stage of life.']];
+let god=0;
+function faith(){
+ const g=gods[god];$('faith-name').textContent=g[0];$('faith-description').textContent=g[2];$('faith-detail').style.borderLeftColor=g[1];
+ [...$('faith-grid').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===god)));
+}
+gods.forEach((g,i)=>{const b=mk('button');const s=mk('span',undefined,'faith-swatch');s.style.background=g[1];b.append(s,mk('strong',g[0]));b.onclick=()=>{god=i;faith()};$('faith-grid').append(b)});$('faith-profile').onclick=()=>openProfile(gods[god][0]);faith();
+document.querySelectorAll('[data-guide-profile]').forEach(b=>b.onclick=()=>openProfile(b.dataset.guideProfile));
+document.querySelectorAll('[data-guide-visit]').forEach(b=>b.onclick=()=>window.townExplore(b.dataset.guideVisit));
+const history={
+ 34:{region:'Westorium',title:'The first settlements',description:'Westorium is discovered in Summer 34. Three settlement markers occupy a small northeastern part of the island.',events:['Discovery founded on the coast.','Rob’s Crossroads lies west of Discovery.','Stonegate is the third early settlement.'],note:'Digital reconstruction of your Summer 34 map. Unmarked land has no assigned political borders.'},
+ 39:{region:'Westorium',title:'The timber frontier',description:'Lumberjack’s Square is founded as a timber-producing settlement.',events:['Discovery, Rob’s Crossroads and Stonegate precede this foundation.','Lumberjack’s Square enters the historical record.'],note:'The map shown is the earlier Summer 34 reference. No Summer 39 boundary map or exact new town coordinates have been supplied.'},
+ 43:{region:'Westorium',title:'The struggle for Westorium',description:'A conflict between the early settlements changes the political balance of Westorium.',events:['Rob’s Crossroads and Discovery are rival settlements.','Control changes during the conflict.'],note:'The map shown is the Summer 34 reference, not a map of wartime borders. A creator-approved Summer 43 map is still needed.'},
+ 127:{region:'Valorium',title:'The Five Great Houses and Valorn',description:'The present setting. The Five Great Houses govern their nations alongside independent Valorn.',events:['Six distinct political territories on the existing map.','Major cities, towns and forts are marked.'],note:'Digital reconstruction of the creator’s Summer 127 political map; distances and borders are approximate.'}
+};
+let year=34;
+function atlas(){
+ const h=history[year];$('guide-map-kicker').textContent='Summer '+year+' · '+h.region;$('guide-map-title').textContent=h.title;$('guide-map-description').textContent=h.description;$('guide-map-note').textContent=h.note;
+ $('guide-map-events').replaceChildren(...h.events.map(t=>mk('li',t)));
+ buttons($('atlas-years'),b=>{year=Number(b.dataset.guideYear);atlas()});
+ $('atlas-years').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.guideYear===year)));
+ const source=year===127?document.querySelector('#political-atlas svg'):document.querySelector('#westorium-political .west-map-frame svg');
+ $('guide-map-preview').replaceChildren();
+ if(source){
+  const copy=source.cloneNode(true);const els=[copy,...copy.querySelectorAll('*')];const renamed=new Map();els.forEach(el=>{if(el.id){const id=el.id;renamed.set(id,'guide-copy-'+id);el.id=renamed.get(id);}});els.forEach(el=>{for(const a of [...el.attributes]){if(a.name==='tabindex'||a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='role'){el.removeAttribute(a.name);continue;}let val=a.value;for(const [old,id] of renamed){val=val.replaceAll('url(#'+old+')','url(#'+id+')');if(val==='#'+old)val='#'+id;}if(val!==a.value)el.setAttribute(a.name,val);}});
+  copy.setAttribute('role','img');copy.setAttribute('aria-label',year===127?'Political map of Valorium, Summer 127':'Political map of Westorium, Summer 34 reference');
+  $('guide-map-preview').append(copy);
+ }
+ $('guide-map-open').textContent=year===127?'Open Summer 127 map':'Open Summer 34 map';
+}
+$('guide-map-open').onclick=()=>{const region=history[year].region;showLand(region);const id=region==='Westorium'?'westorium-political':'political-atlas';location.hash=id;$(id).scrollIntoView({block:'start'});};atlas();
+const stats=[
+ ['Population','Marrenport','Population','Approximately 40,000'],
+ ['Population','Other settlements','Population','Not recorded'],
+ ['Government','Valorium','Great Houses','5'],
+ ['Government','Valorn','Status','Independent kingdom'],
+ ['Government','Ashford Keep','Villages under protection','3'],
+ ['Defense','Western Expedition','Initial crew · Summer 34','50'],
+ ['Defense','Marrenport','Fort garrison','500–1,000 (approx.)'],
+ ['Defense','Great Houses','Total armies','Not recorded'],
+ ['Economy','Fieldflower','Major activities','Agriculture and maritime trade'],
+ ['Economy','Eastenburg','Major activities','Brickmaking, architecture and commerce'],
+ ['Economy','Westbrook','Major activities','Fishing and trade'],
+ ['Economy','Discovery','Major activities','Fishing and maritime trade'],
+ ['Economy','Rob’s Crossroads','Major activities','Farming and livestock'],
+ ['Economy','Stonegate','Major industry','Iron mining'],
+ ['Economy','Lumberjack’s Square','Major industry','Timber production'],
+ ['Geography','Westorium','Relative land area','Approximately ¼ of Valorium'],
+ ['Geography','Known world','Landmasses','2']
+];
+function statistics(){
+ const f=$('world-stat-filter').value;$('world-stat-body').replaceChildren(...stats.filter(r=>f==='all'||r[0]===f).map(r=>{const tr=mk('tr');r.slice(1).forEach(t=>tr.append(mk('td',t)));return tr}));
+}
+$('world-stat-filter').onchange=statistics;statistics();
+const readings=[
+ {title:'The Westorium Story',type:'Novelette No. 1 · Premise',subtitle:'Preview · not the finished manuscript',pages:[
+ ['In Summer 34, explorers from Valorium reach a new land across the western sea. Discovery grows around its harbor, market and fishery. Nearby communities begin to establish their own ways of life.'],
+ ['Al Rivers, the leader of Discovery, and Rob Lockwood, the ruler of Rob’s Crossroads, have very different ambitions. Their rivalry and the uncertain fortunes of the new settlements form the setting of the story.','The official title and complete chapters will be added when the author publishes them.']]},
+ {title:'The Discovery of Westorium',type:'Historical account',subtitle:'Summer 34 · Encyclopedia reading',pages:[
+ ['An expedition crosses the western sea and reaches Westorium, a landmass roughly one-quarter the size of Valorium. The earliest settlements are concentrated near the northeastern coast. Discovery becomes an important coastal community.'],
+ ['Rob’s Crossroads develops inland around agriculture. Stonegate is associated with a mountain pass and iron mining. In Summer 39, Lumberjack’s Square is founded as a timber-producing settlement.']]},
+ {title:'The Five Great Houses',type:'Historical reference',subtitle:'Summer 127 · Encyclopedia reading',pages:[
+ ['Redmont, Fieldflower, Westbrook, Eastenburg and Frostwood are the Five Great Houses of Valorium. Valorn remains the ancient independent kingdom, separate from the five.'],
+ ['Redmont and Fieldflower, Westbrook and Eastenburg, and Frostwood and Valorn are traditional rivals. Their rivalry is competitive rather than permanent hostility; trade and cooperation remain possible.']]},
+ {title:'The Eternal Cycle',type:'Cultural reference',subtitle:'Public temple traditions',pages:[
+ ['Five publicly recognized deities represent stages of life: Birth, Growth, Love, Struggle and Death. Their colors are white, green, light red, dark red and black, respectively.'],
+ ['A major temple is surrounded by five temples representing the deities. Temple guards are organized into corresponding sections. The Fifth City is a major religious center.']]}
+];
+let book=0,page=0;
+function reader(){
+ const r=readings[book];$('reader-title').textContent=r.title;$('reader-type').textContent=r.type;$('reader-subtitle').textContent=r.subtitle;
+ $('reader-body').replaceChildren(...r.pages[page].map(t=>mk('p',t)));$('reader-page').textContent='Page '+(page+1)+' of '+r.pages.length;
+ $('reader-prev').disabled=page===0;$('reader-next').disabled=page===r.pages.length-1;
+ [...$('reader-list').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===book)));
+}
+readings.forEach((r,i)=>{const b=mk('button',r.title,'v7-button');b.onclick=()=>{book=i;page=0;reader()};$('reader-list').append(b)});
+$('reader-prev').onclick=()=>{if(page>0)page--;reader()};$('reader-next').onclick=()=>{if(page<readings[book].pages.length-1)page++;reader()};reader();
+})();
 </script>
 </body>
 </html>
