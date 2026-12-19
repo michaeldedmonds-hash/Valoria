@@ -140,6 +140,34 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <style>
 .political-atlas{margin:20px 0;padding:clamp(12px,3vw,24px);border:1px solid #756143;border-radius:8px;background:#202720}.political-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.political-head h3{margin:.2em 0;color:#e7c88e}.political-scroll{overflow:auto;border:1px solid #897553;border-radius:6px;max-height:88vh;background:#203436}.political-scroll svg{width:100%;height:auto;display:block;max-width:none}.political-scroll.enlarged svg{width:max(100%,960px)}.political-scroll .political-region{cursor:pointer;transition:filter .15s}.political-scroll .political-region:hover,.political-scroll .political-region:focus{filter:brightness(1.13);stroke:#fff3cb;stroke-width:5;outline:none}.political-house{font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:2px;fill:#27352d;opacity:.85;pointer-events:none}.political-water{font:italic 18px Georgia,serif;fill:#c3d2c9;letter-spacing:3px;pointer-events:none}.political-pin{cursor:pointer;outline:none}.political-pin text{font:700 19px Georgia,serif;fill:#222821;paint-order:stroke;stroke:#eee0b8;stroke-width:3.3px;stroke-linejoin:round;pointer-events:none}.political-pin:hover text,.political-pin:focus text{fill:#fff7dd;stroke:#27352d;stroke-width:4px}.political-pin:focus>circle:first-child,.political-pin:hover>circle:first-child{fill:#ffedaa66}.political-legend,.political-symbols,.political-list{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0}.political-key{display:inline-flex;align-items:center;gap:7px;color:#edd9b1;border:1px solid #65583d;background:#292e23;padding:6px 10px;border-radius:5px;font:inherit;font-size:.92em;cursor:pointer}.political-key i{width:13px;height:13px;border:1px solid #e5d0ab;border-radius:2px}.political-symbols{color:#e8d4aa;font-size:.9em}.political-selection{background:#161e19;border:1px solid #5f573d;border-radius:5px;padding:10px;color:#e6d5b4;min-height:2.5em}.political-index{margin-top:10px}.political-list .v7-button{font-size:.9em}@media(max-width:600px){.political-scroll{max-height:78vh}.political-scroll svg{min-width:650px}.political-scroll.enlarged svg{min-width:960px}.political-head button{font-size:.9em}}
 </style>
+<style>
+#town-viewer{width:min(1120px,97vw);height:auto;max-height:96dvh;padding:0;background:#1a241e;color:#eee3ce;border:1px solid #b79a63;border-radius:12px;overflow:auto;box-shadow:0 20px 70px #0009;font-family:Georgia,serif}
+#town-viewer::backdrop{background:#080c09d9}
+#town-viewer .town-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px 8px}
+#town-viewer h2{margin:0;font-size:clamp(23px,4vw,34px);line-height:1.15;color:#ead09b}
+#town-viewer p{margin:4px 0;line-height:1.4}
+#town-viewer button,#town-viewer select{background:#30392d;color:#f4dfad;border:1px solid #9b8357;border-radius:5px;padding:9px 12px;font:inherit;cursor:pointer;touch-action:manipulation}
+#town-viewer button[aria-pressed=true]{background:#d6b779;color:#1b241a;font-weight:bold}
+.town-kicker{font:11px Arial,sans-serif;letter-spacing:.18em;color:#bda67e;margin-bottom:6px}
+.town-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 20px 12px}
+.town-tools label{display:flex;align-items:center;gap:8px;max-width:100%;font-size:14px}
+#town-select{max-width:100%;min-width:130px}
+.town-modes{display:flex;gap:5px;flex-wrap:wrap}
+#town-stage{position:relative;height:clamp(300px,54dvh,660px);overflow:hidden;background:#a3bbc3;border-block:1px solid #8a805d}
+#town-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#town-canvas:active{cursor:grabbing}
+#town-compass,#town-location{position:absolute;top:10px;background:#17251de8;color:#f2e3bb;padding:6px 10px;border:1px solid #a7936a;border-radius:4px;pointer-events:none;font:13px Arial,sans-serif}
+#town-compass{right:12px}#town-location{left:12px;max-width:70%}
+#town-navigation{position:absolute;bottom:12px;left:12px;display:flex;align-items:center;gap:3px}
+#town-navigation div,#town-zoom{display:flex;flex-direction:column;gap:3px}
+#town-navigation button,#town-zoom button{min-width:44px;min-height:42px;padding:5px;touch-action:none;background:#1c2a22e8;font:20px Arial,sans-serif}
+#town-zoom{position:absolute;right:12px;bottom:12px}
+.town-bottom{padding:10px 20px 16px}.town-bottom strong{color:#e4c68d}
+#town-landmarks{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#town-landmarks button{font-size:14px}
+#town-help,.town-note{font-size:13px;color:#c3c4b4}
+@media(max-width:600px){#town-viewer{width:100%;max-width:100%;max-height:100dvh;border-radius:0}#town-viewer .town-bar,.town-tools,.town-bottom{padding-left:10px;padding-right:10px}#town-stage{height:48dvh}.town-tools button,.town-tools select{font-size:13px;padding:7px}.town-tools{gap:6px}.town-note{font-size:12px}}
+</style>
 </head>
 <body>
 <header>
@@ -237,7 +265,7 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 <p class="atlas-caption">Digital coastline outlines. Relative distances are illustrative. Select a landmass to explore its regions and settlements.</p>
 <div class="atlas-explorer"><div class="v7-jumps"><button type="button" class="v7-button" data-region="Valorium" aria-pressed="true">Valorium</button><button type="button" class="v7-button" data-region="Westorium" aria-pressed="false">Westorium</button></div>
 <h3 id="atlas-heading">Valorium</h3><p class="muted">Select a name to open its encyclopedia profile. The Redmont map below now includes the creator’s confirmed Ashford location.</p><div id="atlas-list" class="atlas-list"></div></div>
-<article id="political-atlas" class="political-atlas"><div class="political-head"><div><p class="eyebrow">Summer 127</p><h3>Political map of Valorium</h3></div><button type="button" id="political-zoom" class="v7-button" aria-pressed="false">Enlarge map</button></div><p>Explore the Five Great Houses and the independent kingdom of Valorn. Select a settlement or territory to open its map entry. On smaller screens, swipe the map to see the whole continent.</p>
+<article id="political-atlas" class="political-atlas"><div class="political-head"><div><p class="eyebrow">Summer 127</p><h3>Political map of Valorium</h3></div><button type="button" id="political-zoom" class="v7-button" aria-pressed="false">Enlarge map</button></div><p>Explore the Five Great Houses and the independent kingdom of Valorn. Select a settlement to explore it in 3D, or select a territory to open its map entry. On smaller screens, swipe the map to see the whole continent.</p>
 <div id="political-scroll" class="political-scroll" tabindex="0" aria-label="Scrollable political map"><svg viewBox="0 155 1000 1110" role="group" aria-labelledby="political-title political-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="political-title">Valorium political map — Summer 127</title><desc id="political-desc">Digitally traced political territories, coastline, and settlements based on the creator’s map. North is up. Borders and distances are illustrative.</desc>
 <defs><pattern id="political-wave" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M5 25q8 -6 16 0t16 0" fill="none" stroke="#829d9d" opacity=".15" stroke-width="1.5"/></pattern></defs>
@@ -346,7 +374,7 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 </main>
 
 <dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><p id="profile-category" class="eyebrow"></p><h2 id="profile-title"></h2></div><button type="button" id="profile-close" class="v7-button" aria-label="Close profile">Close</button></div><p id="profile-description"></p><p id="profile-extra"></p><div class="v7-jumps" id="ashford-profile-links" hidden><button class="v7-button" id="ashford-profile-map" type="button">View on map</button><a class="v7-button" href="ashford.html">Play Ashford Keep</a></div><h3>Related entries</h3><div id="profile-related" class="profile-related"></div></dialog>
-<footer>VALORIA · Website V7.7 · A world in development</footer>
+<footer>VALORIA · Website V7.8 · A world in development</footer>
 
 <script>
 const records=[
@@ -587,6 +615,150 @@ body.western-game-open{overflow:hidden}
 zoom.addEventListener('click',()=>{const enlarged=scroll.classList.toggle('enlarged');zoom.setAttribute('aria-pressed',String(enlarged));zoom.textContent=enlarged?'Fit map':'Enlarge map';});
 function pick(el){const d=el.dataset;selection.textContent=d.politicHouse?d.politicName+' — '+d.politicKind+' in '+d.politicHouse+'.':d.politicName+' — '+(d.politicName==='Valorn'?'independent kingdom':'Great House')+'.';if(d.politicProfile)openProfile(d.politicProfile);}
 root.querySelectorAll('[data-politic-name]').forEach(el=>{el.addEventListener('click',()=>pick(el));if(el.tagName.toLowerCase()!=='button')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el);}});});})();
+</script>
+<dialog id="town-viewer" aria-labelledby="town-title">
+<div class="town-bar"><div><div class="town-kicker">VALORIA · SETTLEMENT ATLAS</div><h2 id="town-title">Explore a settlement</h2><p id="town-subtitle"></p></div><button id="town-close" type="button" aria-label="Close settlement explorer">Close ×</button></div>
+<div class="town-tools"><label>Settlement <select id="town-select"></select></label><div class="town-modes"><button id="town-air" type="button" aria-pressed="true">Aerial view</button><button id="town-street" type="button" aria-pressed="false">Street view</button><button id="town-reset" type="button">Reset view</button></div></div>
+<div id="town-stage"><canvas id="town-canvas" tabindex="0" aria-label="Interactive three-dimensional settlement. Drag to turn, use arrow keys to move, plus and minus to zoom."></canvas><div id="town-compass">N ↑</div><div id="town-location" aria-live="polite"></div><div id="town-navigation"><button data-town-key="left" aria-label="Move left">←</button><div><button data-town-key="up" aria-label="Move forward">↑</button><button data-town-key="down" aria-label="Move backward">↓</button></div><button data-town-key="right" aria-label="Move right">→</button></div><div id="town-zoom"><button id="town-plus" aria-label="Zoom in">+</button><button id="town-minus" aria-label="Zoom out">−</button></div></div>
+<div class="town-bottom"><div><strong>Points of interest</strong><div id="town-landmarks"></div></div><p id="town-help">Drag to rotate · Arrows to pan · Scroll or +/− to zoom</p><p class="town-note">Illustrative 3D reconstruction. Buildings, streets and scale are provisional, not official canon.</p></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+const dialog=document.querySelector('#town-viewer'), canvas=document.querySelector('#town-canvas'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const configs={
+'Cold Harbor':['Frostwood','harbor',3,'Cold coast'],
+'Silverpine':['Frostwood','capital',5,'Northern woodland'],
+'Greenefield':['Eastenburg','farm',3,'Farmland'],
+'Alderburg':['Eastenburg','capital',5,'Green hills'],
+'Border Watch':['Eastenburg','fort',2,'Borderlands'],
+'Rivergate':['Eastenburg','river',3,'River valley'],
+'Westwater':['Westbrook','harborcapital',5,'Rock Gulf'],
+'Ironford':['Westbrook','river',3,'River crossing'],
+'Bayguard':['Redmont','harbor',3,'Western bay'],
+'Highwatch':['Redmont','capital',5,'Redmont heartland'],
+'Fisherman’s Haven':['Redmont','harbor',2,'Fishing coast'],
+'Ashford':['Redmont','keep',3,'Western countryside'],
+'Corntown':['Redmont','farm',3,'Redmont farmland'],
+'Southport':['Redmont','harbor',4,'Southern coast'],
+'Fort Gardener':['Redmont','fort',2,'Borderlands'],
+'Eastland':['Fieldflower','harbor',3,'Eastern coast'],
+'Rosecourt':['Fieldflower','capital',5,'Fieldflower heartland'],
+'Marrenport':['Fieldflower','canal',7,'River and harbor city'],
+'World’s Edge':['Fieldflower','harbor',2,'Southeastern cape'],
+'Discovery':['Westorium','harbor',3,'Western frontier'],
+"Rob's Crossroads":['Westorium','farm',3,'Inland crossroads'],
+'Stonegate':['Westorium','fort',3,'Mountain pass'],
+"Lumberjack's Square":['Westorium','forest',2,'Timber country'],
+'Oakmere':['Redmont','farm',2,'Ashford countryside'],
+'Millbrook':['Redmont','river',2,'Ashford countryside'],
+'Stonefield':['Redmont','farm',2,'Ashford countryside'],
+'The Fifth City':['Valorium','temple',5,'Religious center']
+};
+const houses={Frostwood:'#8f9ba2',Eastenburg:'#52794b',Westbrook:'#b98d35',Redmont:'#964840',Fieldflower:'#527e9c',Westorium:'#806543',Valorium:'#88816c'};
+const aliases={'Ashford Keep':'Ashford',"Fisherman's Haven":'Fisherman’s Haven',"World's Edge":'World’s Edge'};
+for(const name in configs){const o=document.createElement('option');o.value=o.textContent=name;$('town-select').append(o);}
+let current, cfg, faces=[],ground=[],objects=[],landmarks=[],mode='air',yaw=.65,tilt=.75,zoom=1,focus=[0,0],walk=[0,0],heading=0,lookPitch=0,dirty=true,keys=new Set(),last=0,raf=0,W=0,H=0;
+let rng;
+function random(seed){let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};}
+function shade(c,k){const n=parseInt(c.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join('');}
+const p=(x,y,z)=>[x,y,z];
+function face(v,c,layer=faces){layer.push({v,c});}
+function rect(x,z,w,d,c,h=0){face([p(x-w/2,h,z-d/2),p(x+w/2,h,z-d/2),p(x+w/2,h,z+d/2),p(x-w/2,h,z+d/2)],c,ground);}
+function box(x,z,w,d,h,c,y=0,solid=false){
+ const a=x-w/2,b=x+w/2,f=z-d/2,g=z+d/2,t=y+h;
+ face([p(a,y,f),p(b,y,f),p(b,t,f),p(a,t,f)],shade(c,.83));
+ face([p(b,y,f),p(b,y,g),p(b,t,g),p(b,t,f)],shade(c,.70));
+ face([p(b,y,g),p(a,y,g),p(a,t,g),p(b,t,g)],c);
+ face([p(a,y,g),p(a,y,f),p(a,t,f),p(a,t,g)],shade(c,.94));
+ face([p(a,t,f),p(b,t,f),p(b,t,g),p(a,t,g)],shade(c,1.1));
+ if(solid)objects.push([x,z,w/2+.45,d/2+.45]);
+}
+function house(x,z,w,d,h,roof,wall){
+ rect(x+.9,z+.8,w+1.6,d+1.4,'#546344',.03);
+ box(x,z,w,d,h,wall,0,true);
+ const a=x-w/2-.35,b=x+w/2+.35,f=z-d/2-.4,g=z+d/2+.4,r=h+w*.38;
+ face([p(a,h,f),p(x,r,f),p(b,h,f)],shade(wall,.88));face([p(a,h,g),p(b,h,g),p(x,r,g)],wall);
+ face([p(a,h,f),p(a,h,g),p(x,r,g),p(x,r,f)],roof);face([p(x,r,f),p(x,r,g),p(b,h,g),p(b,h,f)],shade(roof,.75));
+ // Visible door and timber details are lightly raised on the facade.
+ box(x,z+d/2+.035,.8,.07,1.5,'#504034',0);
+ if(rng()>.4){for(const xx of [x-w*.46,x+w*.46])box(xx,z+d/2+.05,.14,.09,h,'#6c5745');box(x,z+d/2+.05,w,.08,.14,'#6c5745',h*.78);}
+ for(const xx of [x-w*.29,x+w*.29])box(xx,z+d/2+.04,.65,.08,.7,'#343f40',h*.48);
+ if(rng()>.55)box(x+w*.17,z-.2,.62,.65,1.6,'#857c70',r-.6);
+}
+function tower(x,z,h=10){box(x,z,4.4,4.4,h,'#a5a095',0,true);for(let i=-1;i<=1;i++){box(x+i*1.45,z-1.8,.9,.75,.85,'#b7b1a3',h);box(x+i*1.45,z+1.8,.9,.75,.85,'#b7b1a3',h);}for(const a of [-1.8,1.8])box(x+a,z,.75,1.1,.85,'#b7b1a3',h);}
+function tree(x,z,pine=false){box(x,z,.6,.6,2.2,'#6d5036');const r=1.5+rng()*.8,h=pine?6:4.7;for(let i=0;i<8;i++){const a=i*Math.PI/4,b=(i+1)*Math.PI/4;face([p(x+Math.cos(a)*r,1.9,z+Math.sin(a)*r),p(x+Math.cos(b)*r,1.9,z+Math.sin(b)*r),p(x,h,z)],shade(pine?'#355d48':'#567447',.74+i*.045));}}
+function point(name,x,z){landmarks.push({name,x,z});}
+function build(name){
+ current=name;cfg=configs[name];rng=random([...name].reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),11));faces=[];ground=[];objects=[];landmarks=[];
+ const [region,type,size,setting]=cfg, coast=type.includes('harbor')||type==='canal', river=type==='river'||type==='canal', fort=type==='fort'||type==='keep', major=type.includes('capital')||type==='canal'||type==='temple', cold=region==='Frostwood';
+ const grass=cold?'#85957d':type==='forest'?'#617f53':'#819361', extent=size*9+8, waterX=type==='canal'?extent*.86:extent*.65;
+ rect(0,0,560,560,grass,-.08);
+ for(let z=-105;z<=105;z+=12)for(let x=-105;x<=105;x+=12){rect(x,z,12,12,shade(grass,.91+rng()*.15),-.06);}
+ if(coast){rect(125+waterX,0,250,240,'#547f88',-.04);rect(waterX-1.8,0,3.6,190,'#b4ad85',-.02);for(let z=-104;z<104;z+=12)rect(waterX+7+rng()*40,z,3+rng()*7,.18,'#779aa0',-.018);}
+ if(river&&!coast){rect(waterX,0,8,240,'#547f88',-.03);rect(waterX,0,13,4.5,'#bcb09a',.015);}
+ const grid=12;
+ for(let i=-size;i<=size;i++){let k=i*grid;if(k<waterX-3||!coast)rect(k,0,2.4,extent*2,'#c4b69b',.015);rect(coast?(-extent+waterX-2)/2:0,k,coast?extent+waterX-2:extent*2,2.4,'#c4b69b',.016);}
+ rect(-6,-6,10,10,'#c3b7a0',.02);point('Market square',-6,-6);
+ if(fort||major){const x=type==='canal'?-25:-6,z=-20;box(x,z,12,10,7.5,'#a19b89',0,true);for(const a of [-6,6])for(const b of [-5,5])tower(x+a,z+b,10+(major?2:0));box(x,z+5.2,2.1,.45,3,'#514638');point(type==='temple'?'Temple precinct':fort?'Fortified keep':'Citadel',x,z+8);}
+ const roofColors=['#775044','#64534c','#8c674f','#655c53',houses[region]||'#806543'];
+ for(let i=-size;i<size;i++)for(let j=-size;j<size;j++){
+ const x=i*grid+6+(rng()-.5)*1.6,z=j*grid+6+(rng()-.5)*1.6;
+ if(type==='canal'&&(Math.abs(x)<8||Math.abs(z-24)<8)||coast&&x>waterX-5||river&&!coast&&Math.abs(x-waterX)<7||Math.abs(x+6)<9&&Math.abs(z+6)<9|| (fort||major)&&Math.abs(x-(type==='canal'?-25:-6))<13&&Math.abs(z+20)<14)continue;
+ if(i*i+j*j>size*size*1.4||rng()>(major?.92:fort?.46:.72))continue;
+ const w=4.1+rng()*2.4,d=4.8+rng()*2.0,h=major?3.1+rng()*3.1:2.5+rng()*1.6;
+ house(x,z,w,d,h,roofColors[Math.floor(rng()*roofColors.length)],['#c7b69a','#bca789','#d5c6ac','#b0a394'][Math.floor(rng()*4)]);
+ }
+ if(coast){for(let z=-18;z<=18;z+=18){rect(waterX+5,z,12,3.3,'#9a7751',.05);for(const zz of [-1.35,1.35])box(waterX+9,z+zz,.36,.36,1.3,'#71543d');}point('Harbor & docks',waterX-3,0);
+ for(let i=0;i<3;i++){const x=waterX+9+i*4,z=-14+i*14;box(x,z,1.8,5,.65,'#79533c',.1);box(x,z,.18,.18,4.2,'#624b38',.6);face([p(x,4.5,z),p(x,1.3,z+2),p(x,1.3,z)],'#e1d6b9');}
+ }
+ if(river&&!coast)point('River crossing',waterX,0);
+ if(type==='farm'||type==='forest'){for(let j=0;j<3;j++){const x=-extent-9,z=-18+j*14;rect(x,z,15,10,'#97875e',.025);for(let i=0;i<7;i++)rect(x-6+i*2,z,.65,9,'#bbaa58',.035);}point(type==='forest'?'Woodland edge':'Outlying fields',-extent-1,-5);}
+ for(let i=0;i<110;i++){let x=(rng()-.5)*190,z=(rng()-.5)*190;if(Math.abs(x)<extent+5&&Math.abs(z)<extent+5||coast&&x>waterX-4||river&&!coast&&Math.abs(x-waterX)<6)continue;tree(x,z,cold||type==='forest');}
+ if(type==='canal'){rect(0,0,8,extent*2+10,'#547f88',.028);rect((waterX-extent)/2,24,extent+waterX,4,'#547f88',.029);rect(-22,-24,44,3.6,'#547f88',.029);for(let z=-48;z<=48;z+=24)rect(0,z,11,3.4,'#aa947a',.04);for(let x=-48;x<waterX;x+=24)rect(x,24,3.4,7,'#aa947a',.04);point('River bridge',0,0);point('Canal district',-24,21);}
+ point('Main road',type==='canal'?-12:0,12);focus=[-6,-5];walk=[0,14];zoom=1;yaw=.65;tilt=.75;heading=0;lookPitch=0;mode='air';
+ $('town-title').textContent=name;$('town-subtitle').textContent=region+' · '+setting;$('town-select').value=name;
+ const list=$('town-landmarks');list.replaceChildren();for(const l of landmarks){const b=document.createElement('button');b.textContent=l.name;b.type='button';b.onclick=()=>{focus=[l.x,l.z];walk=[l.x,l.z];if(mode==='street')nudgeWalk();dirty=true;};list.append(b);}syncMode();
+}
+function nudgeWalk(){if(!allowed(walk[0],walk[1])){for(let r=1;r<16;r++)for(let i=0;i<16;i++){let a=i*Math.PI/8,x=walk[0]+r*Math.cos(a),z=walk[1]+r*Math.sin(a);if(allowed(x,z)){walk=[x,z];return;}}walk=[0,14];}}
+function allowed(x,z){return Math.abs(x)<115&&Math.abs(z)<115&&(!cfg[1].includes('harbor')&&cfg[1]!=='canal'||x<(cfg[1]==='canal'?(cfg[2]*9+8)*.86:cfg[2]*9*.65+8*.65)-.65)&&!(cfg[1]==='canal'&&Math.abs(x)<4&&Math.abs(z-Math.round(z/24)*24)>1.7)&&!(cfg[1]==='canal'&&Math.abs(z-24)<2&&Math.abs(x-Math.round(x/24)*24)>1.7)&&!objects.some(o=>Math.abs(x-o[0])<o[2]&&Math.abs(z-o[1])<o[3]);}
+function syncMode(){const air=mode==='air';$('town-air').setAttribute('aria-pressed',air);$('town-street').setAttribute('aria-pressed',!air);$('town-help').textContent=air?'Drag to orbit · Arrows to pan · Scroll or +/− to zoom':'Drag to look around · WASD or arrows to walk · Tap a landmark to travel';dirty=true;}
+function camera(){
+ if(mode==='air'){const scale=Math.min(W,H)/((cfg[2]*15+37)/zoom),s=Math.sin(yaw),c=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt);
+ return {perspective:false,transform(v){const x=v[0]-focus[0],z=v[2]-focus[1];const d=x*s+z*c;return [x*c-z*s,v[1]*ct-d*st,d*ct+v[1]*st];},project(v){return [W/2+v[0]*scale,H*.49-v[1]*scale];}};}
+ const s=Math.sin(heading),c=Math.cos(heading),sp=Math.sin(lookPitch),cp=Math.cos(lookPitch),focal=H*.78;
+ return {perspective:true,transform(v){const x=v[0]-walk[0],z=v[2]-walk[1],y=v[1]-1.8,d=x*s-z*c;return [x*c+z*s,y*cp-d*sp,-(d*cp+y*sp)];},project(v){return [W/2+v[0]*focal/-v[2],H*.48-v[1]*focal/-v[2]];}};
+}
+function clip(v){const out=[];for(let i=0;i<v.length;i++){const a=v[i],b=v[(i+1)%v.length],inside=a[2]<-.35,next=b[2]<-.35;if(inside)out.push(a);if(inside!==next){const t=(-.35-a[2])/(b[2]-a[2]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),-.35]);}}return out;}
+function render(){const cam=camera(),grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#94b2c2');grad.addColorStop(.53,'#d6d8c6');grad.addColorStop(1,'#82946b');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ function prep(f){let v=f.v.map(cam.transform);if(cam.perspective)v=clip(v);if(v.length<3)return null;return {p:v.map(cam.project),d:v.reduce((s,p)=>s+p[2],0)/v.length,c:f.c};}
+ function draw(f){if(!f)return;ctx.beginPath();f.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=f.c;ctx.fill();ctx.strokeStyle=f.c;ctx.lineWidth=.55;ctx.stroke();}
+ ground.forEach(f=>draw(prep(f)));faces.map(prep).filter(Boolean).sort((a,b)=>a.d-b.d).forEach(draw);
+ if(mode==='air'){ctx.font='bold 12px Arial';const occupied=[];for(const l of landmarks){const [x,y]=cam.project(cam.transform([l.x,1,l.z]));if(x<20||x>W-20||y<20||y>H-20)continue;const w=ctx.measureText(l.name).width+14;let ly=y-23;while(occupied.some(b=>Math.abs(x-b.x)<(w+b.w)/2+3&&Math.abs(ly-b.y)<22))ly-=22;occupied.push({x,w,y:ly});ctx.strokeStyle='#e9d7a6';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,ly+19);ctx.stroke();ctx.fillStyle='#1a2822dd';ctx.fillRect(x-w/2,ly,w,19);ctx.fillStyle='#f5e2b0';ctx.textAlign='center';ctx.fillText(l.name,x,ly+13);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}}
+ const bearing=((mode==='air'?yaw:heading)*180/Math.PI+360)%360;$('town-compass').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]+' · '+(mode==='air'?'Aerial':'Street');$('town-location').textContent=mode==='air'?Math.round(zoom*100)+'% · '+current:current+' · Street level';
+}
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const d=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);dirty=true;}
+function loop(t){if(!dialog.open){raf=0;return;}const dt=Math.min(.05,(t-last)/1000||0);last=t;let x=+keys.has('right')-+keys.has('left'),z=+keys.has('down')-+keys.has('up');if(x||z){if(mode==='air'){const s=Math.sin(yaw),c=Math.cos(yaw);focus[0]+=dt*35/zoom*(x*c+z*s);focus[1]+=dt*35/zoom*(-x*s+z*c);focus=focus.map(v=>Math.max(-100,Math.min(100,v)));}else{const s=Math.sin(heading),c=Math.cos(heading),dx=dt*8*(x*c-z*s),dz=dt*8*(x*s+z*c);if(allowed(walk[0]+dx,walk[1]))walk[0]+=dx;if(allowed(walk[0],walk[1]+dz))walk[1]+=dz;}dirty=true;}if(dirty){render();dirty=false;}raf=requestAnimationFrame(loop);}
+function open(name){name=aliases[name]||name;if(!configs[name])return;build(name);if(!dialog.open)dialog.showModal();resize();if(!raf){last=performance.now();raf=requestAnimationFrame(loop);}canvas.focus({preventScroll:true});}
+function changeZoom(mult){if(mode==='air'){zoom=Math.max(.55,Math.min(4.5,zoom*mult));}else{const n=mult>1?3:-3,x=walk[0]+Math.sin(heading)*n,z=walk[1]-Math.cos(heading)*n;if(allowed(x,z))walk=[x,z];}dirty=true;}
+$('town-select').onchange=e=>build(e.target.value);$('town-close').onclick=()=>dialog.close();$('town-reset').onclick=()=>build(current);$('town-air').onclick=()=>{if(mode==='street')focus=[...walk];mode='air';syncMode();};$('town-street').onclick=()=>{if(mode==='air')walk=[...focus];mode='street';nudgeWalk();syncMode();};$('town-plus').onclick=()=>changeZoom(1.25);$('town-minus').onclick=()=>changeZoom(.8);
+let pointer=null;canvas.addEventListener('pointerdown',e=>{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!pointer)return;const dx=e.clientX-pointer[0],dy=e.clientY-pointer[1];pointer=[e.clientX,e.clientY];if(mode==='air'){yaw-=dx*.007;tilt=Math.max(.34,Math.min(1.45,tilt+dy*.006));}else{heading+=dx*.006;lookPitch=Math.max(-.55,Math.min(.55,lookPitch-dy*.004));}dirty=true;});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>pointer=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(-e.deltaY*.0015));},{passive:false});
+const keyMap={w:'up',a:'left',s:'down',d:'right',ArrowUp:'up',ArrowLeft:'left',ArrowDown:'down',ArrowRight:'right'};
+dialog.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(k){e.preventDefault();keys.add(k);}else if(e.key==='+'||e.key==='=')changeZoom(1.2);else if(e.key==='-')changeZoom(.8);});window.addEventListener('keyup',e=>keys.delete(keyMap[e.key]||keyMap[e.key.toLowerCase()]));window.addEventListener('blur',()=>keys.clear());dialog.addEventListener('close',()=>{keys.clear();pointer=null;});window.addEventListener('resize',()=>{if(dialog.open)resize();});
+for(const b of dialog.querySelectorAll('[data-town-key]')){const k=b.dataset.townKey;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(k);};for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>keys.delete(k));b.addEventListener('click',e=>{if(e.detail===0){keys.add(k);setTimeout(()=>keys.delete(k),150);}});}
+window.townExplore=open;
+const profile=$('profile-dialog'),pbtn=document.createElement('button');pbtn.type='button';pbtn.className='v7-button';pbtn.textContent='Explore in 3D';pbtn.hidden=true; $('profile-extra').after(pbtn);pbtn.onclick=()=>{const name=$('profile-title').textContent;profile.close();open(name);};
+new MutationObserver(()=>{const name=$('profile-title').textContent;pbtn.hidden=!configs[aliases[name]||name];}).observe($('profile-title'),{childList:true,subtree:true,characterData:true});
+const selection=$('political-selection'), explore=document.createElement('button');explore.type='button';explore.className='v7-button';explore.textContent='Open 3D settlement explorer';explore.onclick=()=>open('Ashford');selection.after(explore);
+for(const el of document.querySelectorAll('[data-politic-kind]')){const choose=()=>{explore.textContent='Explore '+el.dataset.politicName+' in 3D';explore.onclick=()=>open(el.dataset.politicName);if(!el.dataset.politicProfile)open(el.dataset.politicName);};el.addEventListener('click',choose);if(el.tagName.toLowerCase()!=='button')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')choose();});}
+
+})();
+
 </script>
 </body>
 </html>
