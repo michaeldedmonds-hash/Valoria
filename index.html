@@ -374,7 +374,7 @@ nav a{white-space:nowrap}header{z-index:10}section{scroll-margin-top:145px}
 </main>
 
 <dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><p id="profile-category" class="eyebrow"></p><h2 id="profile-title"></h2></div><button type="button" id="profile-close" class="v7-button" aria-label="Close profile">Close</button></div><p id="profile-description"></p><p id="profile-extra"></p><div class="v7-jumps" id="ashford-profile-links" hidden><button class="v7-button" id="ashford-profile-map" type="button">View on map</button><a class="v7-button" href="ashford.html">Play Ashford Keep</a></div><h3>Related entries</h3><div id="profile-related" class="profile-related"></div></dialog>
-<footer>VALORIA · Website V7.10 · A world in development</footer>
+<footer>VALORIA · Website V7.10.2 · A world in development</footer>
 
 <script>
 const records=[
@@ -835,7 +835,7 @@ function highwatch(){
  for(let i=0;i<12500;i++){const x=-75+rng()*180,z=-110+rng()*235,w=3.0+rng()*2.5,d=3.8+rng()*2.5;if(clear(x,z,w,d))house(x,z,w,d,3.3+rng()*3.6,roofs[Math.floor(rng()*5)],walls[Math.floor(rng()*4)]);}
  for(let i=0;i<90;i++){const x=-110+rng()*245,z=-140+rng()*275;if(!inside(x,z,outline)&&!inside(x,z,shore)&&lineDist(x,z,edge)>8)tree(x,z,rng()>.5);}
  marrenWalk=(x,z)=>{const dry=!inside(x,z,shore)||inside(x,z,dock);return Math.abs(x)<170&&Math.abs(z)<170&&dry&&[wall,wall2].every(r=>lineDist(x,z,r)>3.2)&&!objects.some(o=>Math.abs(x-o[0])<o[2]&&Math.abs(z-o[1])<o[3]);};
- for(const [name,x,y] of [['Palace of Five Crowns',504,248],['Temple grounds',649,385],['Central keep',513,545],['Military district',701,653],['Market',439,695],['Dock',307,557],['East gate',905,476],['Southern neighborhoods',607,1027]])point(name,...HW(x,y));
+ for(const [name,x,y] of [['Palace of Five Crowns',504,248],['Temple grounds',649,385],['The Crimson Citadel',513,545],['Military district',701,653],['Market',439,695],['Dock',307,557],['East gate',905,476],['Southern neighborhoods',607,1027]])point(name,...HW(x,y));
  focus=HW(565,620);walk=HW(470,675);zoom=1;yaw=0;tilt=1.4;heading=0;lookPitch=0;mode='air';
 }
 
