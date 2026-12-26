@@ -1,0 +1,102 @@
+<!-- Swamp Fang update for Valoria V11. Paste before the final </body>. -->
+<style>
+.swamp-gallery {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px; margin:14px 0;
+}
+.swamp-gallery button {
+  background:#222a21; color:#e9d4a7; border:1px solid #756242;
+  border-radius:5px; padding:5px; cursor:pointer; font:inherit;
+}
+.swamp-gallery img {width:100%; display:block; border-radius:3px;}
+.swamp-profile-image {width:100%; border-radius:5px; cursor:zoom-in;}
+#swamp-zoom {width:min(1200px,96%); max-height:95vh;
+  background:#1b211a; color:#e8d6b1; border:1px solid #ab9161;
+  border-radius:8px; padding:8px; overflow:auto;}
+#swamp-zoom::backdrop {background:#080b08df;}
+#swamp-zoom img {display:block; width:100%; height:auto; margin-top:8px;}
+@media(max-width:450px) {
+  .swamp-gallery {grid-template-columns:1fr;}
+  .swamp-gallery button {display:grid; grid-template-columns:45% 1fr;
+    gap:8px; align-items:center; text-align:left;}
+}
+</style>
+<script>
+(() => {
+  if (document.querySelector('.swamp-gallery')) return;
+  const forms = {
+    'Reptilian': ['reptilian.webp',
+      'His default form stands 7–9 feet tall and has a crocodile-like snout, sharp teeth, yellow slit eyes, dark green scales, pale underbelly, raised scutes, elongated clawed fingers, webbed toes and a long flexible tail.'],
+    'Winged': ['winged.webp',
+      'A tall humanoid with smooth pale-grey skin, a round bald human-like head, bright yellow eyes, sharp teeth, an extremely muscular upper body, long thin legs and fingers, immense membranous wings and a short pointed tail.'],
+    'Wolf-bear': ['wolf-bear.webp',
+      'An 11–12-foot form with shaggy dark-brown fur, a wolf-like head, bright yellow eyes, elongated paws, bent hind legs and a bushy tail. His bear-like quality is his extraordinary strength. He mostly moves on all fours but can stand upright.']
+  };
+  const prefix = 'Swamp Fang — ';
+  const paths = {};
+  const gallery = document.createElement('div');
+  gallery.className = 'swamp-gallery';
+
+  for (const [form, [file]] of Object.entries(forms)) {
+    const title = prefix + form + ' form';
+    const button = [...document.querySelectorAll('[data-guide-profile]')]
+      .find(b => b.dataset.guideProfile === title);
+    if (!button) continue;
+    const image = document.createElement('img');
+    image.src = paths[title] = 'swamp-fang/' + file;
+    image.alt = form + ' form';
+    image.loading = 'lazy';
+    button.replaceChildren(image, document.createTextNode(form + ' form'));
+    gallery.append(button);
+  }
+  const main = document.querySelector('[data-guide-profile="The Swamp Fang"]');
+  if (main) main.parentElement.before(gallery);
+
+  if (typeof records !== 'undefined') {
+    const beast = records.find(r => r[0] === 'The Swamp Fang');
+    if (beast) beast[2] = beast[2].replace('He is naturally hostile','He attacks on sight');
+    for (const [form, [, description]] of Object.entries(forms)) {
+      const entry = records.find(r => r[0] === prefix + form + ' form');
+      if (entry) entry[2] += ' ' + description;
+    }
+  }
+
+  const title = document.getElementById('profile-title');
+  const description = document.getElementById('profile-description');
+  if (!title || !description) return;
+  const picture = document.createElement('img');
+  picture.className = 'swamp-profile-image';
+  picture.hidden = true;
+  description.after(picture);
+
+  const zoom = document.createElement('dialog');
+  zoom.id = 'swamp-zoom';
+  zoom.setAttribute('aria-label','Enlarged Swamp Fang illustration');
+  const close = document.createElement('button');
+  close.className = 'v7-button';
+  close.textContent = 'Close illustration';
+  const enlarged = document.createElement('img');
+  zoom.append(close,enlarged);
+  document.body.append(zoom);
+  close.onclick = () => zoom.close();
+  picture.onclick = () => {
+    if (picture.hidden) return;
+    enlarged.src = picture.src;
+    enlarged.alt = picture.alt;
+    zoom.showModal();
+  };
+  const refresh = () => {
+    const path = paths[title.textContent];
+    picture.hidden = !path;
+    if (path) {
+      picture.src = path;
+      picture.alt = title.textContent;
+    } else {
+      picture.removeAttribute('src');
+      picture.alt = '';
+    }
+  };
+  new MutationObserver(refresh).observe(title,{childList:true,subtree:true});
+  refresh();
+})();
+</script>
