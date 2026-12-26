@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the world of Valoria."><title>Valoria | Encyclopedia</title><link rel="stylesheet" href="assets/style.css"></head><body data-page="encyclopedia">
+<header>
+<a class="brand" href="index.html">VALORIA</a>
+<button id="v8-nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu ☰</button><nav id="site-nav"><a href="index.html">Home</a><a href="atlas.html">Atlas</a><a href="encyclopedia.html" aria-current="page">Encyclopedia</a><a href="bestiary.html">Bestiary</a><a href="history.html">History</a><a href="culture.html">Culture</a><a href="hustiluck.html">Hustiluck</a><a href="library.html">Library</a><a href="games.html">Games</a><a href="community.html">Community</a></nav>
+</header><main><nav id="v13-subnav" aria-label="Page sections"><a href="#lore">Search records</a><a href="#world-guide">World guide</a></nav>
+<section id="lore">
+<p class="eyebrow">History and culture</p>
+<h2>The Encyclopedia</h2>
+<p>Search the public records of Valoria. New entries will be added as the world develops.</p><p><a class="cta secondary" href="culture.html#world-lore-update">Explore life, legend &amp; law</a> <a class="v7-button" href="bestiary.html#bestiary">Bestiary →</a> <a class="v7-button" href="hustiluck.html#hustiluck">Hustiluck dictionary →</a></p>
+<div class="searchbar">
+<input id="search-entries" type="search" placeholder="Search the encyclopedia..." aria-label="Search the encyclopedia">
+<select id="category" aria-label="Filter entries">
+<option value="">All categories</option>
+<option>Kingdoms</option>
+<option>Settlements</option>
+<option>People</option>
+<option>Religion</option>
+<option>History</option><option>Geography</option><option>Government</option><option>Economy</option><option>Creatures</option><option>Clothing &amp; Uniforms</option><option>Language</option><option>Law &amp; Warfare</option><option>Daily Life</option>
+</select>
+</div>
+<div id="category-buttons" class="filter-buttons" aria-label="Encyclopedia categories"></div><div class="entry-tools"><p id="entry-count" aria-live="polite"></p><button id="reset-search" type="button">Clear filters</button></div>
+<div class="grid" id="entries"></div>
+<p id="no-results" hidden>No entries match this search.</p><button class="cta secondary" id="more-entries" type="button" hidden>Show more entries</button>
+</section>
+<section id="world-guide" aria-labelledby="guide-title">
+<p class="eyebrow">Explore the world</p><h2 id="guide-title">The World Guide</h2>
+<div class="quick-grid guide-jumps">
+<a href="history.html#dynasties"><strong>Houses &amp; lineages</strong><span>Explore royal records.</span></a>
+<a href="atlas.html#journeys"><strong>Settlement journeys</strong><span>Visit towns in 3D.</span></a>
+<a href="culture.html#religion"><strong>Faith &amp; temples</strong><span>Discover the Eternal Cycle.</span></a>
+<a href="atlas.html#historical-atlas"><strong>Historical atlas</strong><span>Compare recorded Summers.</span></a>
+<a href="atlas.html#world-statistics"><strong>World statistics</strong><span>Population, economy and defense.</span></a>
+<a href="library.html#reading-room"><strong>Reading room</strong><span>Stories and historical accounts.</span></a>
+</div>
+</section></main><dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><p id="profile-category" class="eyebrow"></p><h2 id="profile-title"></h2></div><button type="button" id="profile-close" class="v7-button" aria-label="Close profile">Close</button></div><p id="profile-description"></p><figure id="swamp-profile-figure" hidden><img id="swamp-profile-image" alt=""><figcaption>Illustrated reference · Select the image to enlarge.</figcaption><button type="button" id="swamp-enlarge" class="v7-button">Enlarge illustration</button></figure><p id="profile-extra"></p><div class="v7-jumps" id="ashford-profile-links" hidden><button class="v7-button" id="ashford-profile-map" type="button">View on map</button><a class="v7-button" href="ashford.html">Play Ashford Keep</a></div><h3>Related entries</h3><div id="profile-related" class="profile-related"></div></dialog><dialog id="swamp-zoom" aria-label="Enlarged Swamp Fang illustration"><div class="swamp-zoom-bar"><button type="button" id="swamp-zoom-close" class="v7-button">Close illustration</button></div><img id="swamp-zoom-img" alt=""></dialog><footer><div class="v8-footer-links"><a href="index.html#home">Home</a><a href="#world-guide">World guide</a><a href="atlas.html#westorium">Westorium</a><a href="games.html#adventures">Adventures</a><a href="community.html#roadmap">Roadmap</a><a href="community.html#journal">Development journal</a></div>VALORIA · Website V14 · A world in development</footer><dialog id="town-viewer" aria-labelledby="town-title">
+<div class="town-bar"><div><div class="town-kicker">VALORIA · SETTLEMENT ATLAS</div><h2 id="town-title">Explore a settlement</h2><p id="town-subtitle"></p></div><button id="town-close" type="button" aria-label="Close settlement explorer">Close ×</button></div>
+<div class="town-tools"><label>Settlement <select id="town-select"></select></label><div class="town-modes"><button id="town-air" type="button" aria-pressed="true">Aerial view</button><button id="town-street" type="button" aria-pressed="false">Street view</button><button id="town-reset" type="button">Reset view</button></div></div>
+<div id="town-stage"><canvas id="town-canvas" tabindex="0" aria-label="Interactive three-dimensional settlement. Drag to turn, use arrow keys to move, plus and minus to zoom."></canvas><div id="town-compass">N ↑</div><div id="town-location" aria-live="polite"></div><div id="town-navigation"><button data-town-key="left" aria-label="Move left">←</button><div><button data-town-key="up" aria-label="Move forward">↑</button><button data-town-key="down" aria-label="Move backward">↓</button></div><button data-town-key="right" aria-label="Move right">→</button></div><div id="town-zoom"><button id="town-plus" aria-label="Zoom in">+</button><button id="town-minus" aria-label="Zoom out">−</button></div></div>
+<div class="town-bottom"><div><strong>Points of interest</strong><div id="town-landmarks"></div></div><p id="town-help">Drag to rotate · Arrows to pan · Scroll or +/− to zoom</p><p class="town-note">Illustrative 3D reconstruction. Buildings, streets and scale are provisional, not official canon.</p></div>
+</dialog>
+<script defer src="assets/js/core.js"></script>
+<script defer src="assets/js/town.js"></script>
+<script defer src="assets/js/guide.js"></script>
+<script defer src="assets/js/navigation.js"></script>
+<script defer src="assets/js/pages.js"></script>
+</body></html>
