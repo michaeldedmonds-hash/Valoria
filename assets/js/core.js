@@ -10,7 +10,7 @@ records.push(
 ["Westbrook","Kingdoms","A western kingdom centered on trade, fishing and commerce around the Rock Gulf. Banner: Yellow and light blue; light blue anchor. Words: No Sea Shall Divide Us."],
 ["Eastenburg","Kingdoms","A kingdom known for its merchants, brickmaking and architecture. Banner: Light green and white; white hammer. Words: Through Labor, We Prosper."],
 ["Frostwood","Kingdoms","A northern kingdom of forests and mountains. Its words are: All trees fall, All Mountains Crumble, but Frostwood stands tall. Banner: Grey and white; white pine tree beneath a mountain. Words: All trees fall, All Mountains Crumble, but Frostwood stands tall."],
-["Valorn","Kingdoms","The ancient independent kingdom, distinct from the Five Great Houses. Banner: Burgundy and silver; silver crown of vines. Words: The First Shall Endure."],
+["Valorn","Kingdoms","The surviving kingdom of the Valorn Empire (26–121), distinct from the Five Great Houses. Banner: Burgundy and silver; silver crown of vines. Words: The First Shall Endure."],
 ["Ashford Keep","Settlements","A keep in western Redmont, inland and southwest of Corntown, under Baron Ashford and responsible for protecting three nearby villages."],
 ["Oakmere","Settlements","The northern village in the Ashford Keep adventure."],
 ["Millbrook","Settlements","The southwestern village in the Ashford Keep adventure."],
@@ -39,16 +39,18 @@ records.push(
 ["Struggle","Religion","The deity associated with hardship; dark red is the corresponding color."],
 ["Death","Religion","The deity associated with endings; black is the corresponding color."],
 ["Migratory Era","History","Summers 0–6. The earliest period of the working historical chronology."],
-["Ancient Era","History","Summers 7–25. The age of the earliest established kingdoms."],
-["Early Kingdom Era","History","Summers 26–75. The discovery of Westorium in Summer 34 falls in this period."],
-["High Kingdom Era","History","Summers 76–110. A period of established kingdoms."],
-["Unification Era","History","Summers 111–120. A period of political change."],
-["Imperial Era","History","Summer 121 onward. The current setting is Summer 127."],
+["Valorn Empire","History","Founded in Summer 26 through conquest and diplomacy. The empire fell in Summer 121."],
+["First Great War","History","The Great Rebellion of Summer 121 lasted 4–6 months. Five former imperial provinces fought Valorn independently and founded their own kingdoms after victory. Five separate peace treaties ended the war."],
+["Ancient Era","History","Summers 7–25. The period before the founding of the Valorn Empire; precise founding dates are not established."],
+["Early Kingdom Era","History","Summers 26–75. The Valorn Empire was founded in 26; Westorium was discovered in 34."],
+["High Kingdom Era","History","Summers 76–110. The Valorn Empire continued; the future five kingdoms were imperial provinces."],
+["Unification Era","History","Summers 111–120. The late Valorn Empire, including the Great Flood of 119."],
+["Imperial Era","History","Summer 121 onward. Begins with the Great Rebellion and the independence of the five kingdoms. The current setting is Summer 127."],
 ["Valorium","Geography","The larger of the two known landmasses, home to the Five Great Houses and Valorn."],
 ["Westorium","Geography","A western island discovered in Summer 34, approximately one-quarter the size of Valorium."],
 ["Rock Gulf","Geography","A gulf along the western coast of Valorium, with Westwater situated on its shore."],
 ["Northern Mountains","Geography","A mountain range in the northern portion of Valorium."],
-["Five Great Houses","Government","Five ruling houses each govern their own nation. Valorn is independent of this group."],
+["Five Great Houses","Government","Five Great Houses govern their own kingdoms, founded after independence in Summer 121. Their ancestors governed provinces of the Valorn Empire."],
 ["City Governors","Government","Appointed governors administer major cities and the surrounding countryside."],
 ["Marrenport's Canals","Geography","A major river and a network of canals allow water travel through Marrenport."],
 ["Temples of the Eternal Cycle","Religion","Five temples surround one major temple, representing the five publicly recognized deities. Each deity has a guard section with corresponding colors."]
@@ -99,7 +101,7 @@ const query=new URLSearchParams(location.search).get('q');if(query)input.value=q
 filterEntries();
 }
 const eraRanges=[[0,6],[7,25],[26,75],[76,110],[111,120],[121,127]];
-const events={0:"The beginning of the calendar; its origin has not yet been published.",34:"Westorium is discovered. Discovery is founded and conflict emerges between the early settlements.",39:"Lumberjack's Square is founded.",43:"Conflict changes the political balance of Westorium.",49:"A dated generation on the Redmont family chart.",61:"A dated generation on the Redmont family chart.",72:"A dated generation on the Redmont family chart.",93:"Redmont begins ruling, according to the creator’s family chart.",109:"A dated generation on the Redmont family chart.",127:"The present day of the main setting."};
+const events={0:"The beginning of the calendar; its origin has not yet been published.",26:"The Valorn Empire is founded through conquest and diplomacy.",34:"Westorium is discovered. Discovery is founded and conflict emerges between the early settlements.",39:"Lumberjack's Square is founded.",43:"Conflict changes the political balance of Westorium.",49:"A dated generation on the Redmont family chart.",61:"A dated generation on the Redmont family chart.",72:"A dated generation on the Redmont family chart.",93:"Redmont rule is noted on the family chart; kingdom independence comes in 121.",109:"A dated generation on the Redmont family chart.",119:"The Great Flood devastates three imperial provinces.",120:"The last major floodwaters recede.",121:"The Great Rebellion ends the Valorn Empire and establishes five independent kingdoms.",127:"The present day of the main setting."};
 const summerRange=document.getElementById('summer-range');
 function showSummer(){
 const year=Number(summerRange.value);
@@ -123,7 +125,7 @@ const profileExtras={
  "Westbrook":["Capital: Westwater. Rival: Eastenburg. Its economy is connected to the Rock Gulf.",["Westwater","Rock Gulf","Eastenburg"]],
  "Eastenburg":["Capital: Alderburg. Rival: Westbrook. Greenefield is an agricultural settlement.",["Alderburg","Greenefield","Westbrook"]],
  "Frostwood":["Capital: Silverpine. Rival: Valorn. Its northern forests and mountains shape its identity.",["Silverpine","Northern Mountains","Valorn"]],
- "Valorn":["The original kingdom remains independent of the Five Great Houses. Its rivalry with Frostwood is competitive.",["Frostwood","Five Great Houses"]],
+ "Valorn":["Valorn is the surviving kingdom of the former Valorn Empire after the Great Rebellion of 121. Its rivalry with Frostwood is competitive.",["Frostwood","Five Great Houses"]],
  "Marrenport":["A major river and canals connect the port and city. Its population is roughly 40,000.",["Marrenport's Canals","City Governors","Fieldflower"]],
  "Ashford Keep":["Ashford lies inland from the western coast of Redmont, southwest of Corntown. Baron Ashford protects Oakmere to the north, Millbrook to the southwest and Stonefield to the southeast.",["Baron Ashford","Oakmere","Millbrook","Stonefield","Redmont","Corntown"]],
  "Discovery":["A coastal settlement established by western explorers. Captain Al Rivers leads Discovery; fishing and maritime trade are important.",["Al Rivers","Westorium","Rob's Crossroads"]],
@@ -185,3 +187,4 @@ for(const [id,name] of [['ashford-map-pin','Ashford Keep'],['corntown-map-pin','
  const b=document.getElementById(id);if(b)b.onclick=()=>openProfile(name);
 }
 document.getElementById('ashford-profile-map').onclick=()=>{document.getElementById('profile-dialog').close();if(!document.getElementById('atlas-list')){location.href='atlas.html#redmont-map';return;}showLand('Valorium');location.hash='redmont-map';};
+
