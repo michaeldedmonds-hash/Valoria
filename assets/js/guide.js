@@ -11,7 +11,7 @@ const houses={
  Westbrook:['Westwater','One of the Five Great Houses.'],
  Eastenburg:['Alderburg','One of the Five Great Houses.'],
  Frostwood:['Silverpine','One of the Five Great Houses.'],
- Valorn:[null,'The ancient independent kingdom, outside the Five Great Houses.']
+ Valorn:[null,'The surviving kingdom of the former Valorn Empire, outside the Five Great Houses.']
 };
 function lineage(){
  const n=$('lineage-select').value, h=houses[n], img=[...document.querySelectorAll('.house-banner')].find(x=>(x.alt||'').toLowerCase().includes(n.toLowerCase()));
@@ -114,7 +114,7 @@ const readings=[
  ['An expedition crosses the western sea and reaches Westorium, a landmass roughly one-quarter the size of Valorium. The earliest settlements are concentrated near the northeastern coast. Discovery becomes an important coastal community.'],
  ['Rob’s Crossroads develops inland around agriculture. Stonegate is associated with a mountain pass and iron mining. In Summer 39, Lumberjack’s Square is founded as a timber-producing settlement.']]},
  {title:'The Five Great Houses',type:'Historical reference',subtitle:'Summer 127 · Encyclopedia reading',pages:[
- ['Redmont, Fieldflower, Westbrook, Eastenburg and Frostwood are the Five Great Houses of Valorium. Valorn remains the ancient independent kingdom, separate from the five.'],
+ ['Redmont, Fieldflower, Westbrook, Eastenburg and Frostwood are the Five Great Houses of Valorium. The five kingdoms became independent in Summer 121 after the Great Rebellion; Valorn is the surviving kingdom of the former empire.'],
  ['Redmont and Fieldflower, Westbrook and Eastenburg, and Frostwood and Valorn are traditional rivals. Their rivalry is competitive rather than permanent hostility; trade and cooperation remain possible.']]},
  {title:'The Eternal Cycle',type:'Cultural reference',subtitle:'Public temple traditions',pages:[
  ['Five publicly recognized deities represent stages of life: Birth, Growth, Love, Struggle and Death. Their colors are white, green, light red, dark red and black, respectively.'],
@@ -136,3 +136,4 @@ readings.forEach((r,i)=>{const b=mk('button',r.title,'v7-button');b.onclick=()=>
 $('reader-prev').onclick=()=>{if(page>0)page--;reader()};$('reader-next').onclick=()=>{if(page<readings[book].pages.length-1)page++;reader()};reader();
 }
 })();
+
